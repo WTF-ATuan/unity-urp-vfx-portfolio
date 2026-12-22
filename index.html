@@ -120,8 +120,8 @@
 <header>
   <div class="wrap">
     <div class="kicker">Unity Graphics Team · URP / SRP · Technical Art</div>
-    <h1>We write <span>terrain-to-sky rendering</span> from scratch —<br>fog, foliage, water, clouds, and the passes underneath them.</h1>
-    <p class="lede">We are a small, hands-on Unity graphics team. Our work lives below the surface of the engine: <strong>custom volumetrics, atmospherics, foliage and water shaders, hand-rolled render passes, post-processing stacks and GPU particles</strong> — built directly on URP/SRP rather than stock components, and tuned to run on hardware as constrained as mobile VR. We are comfortable in opinionated codebases that sidestep standard Unity workflows.</p>
+    <h1>We write <span>terrain-to-sky rendering</span> from scratch:<br>fog, foliage, water, clouds, and the passes underneath them.</h1>
+    <p class="lede">We are a small, hands-on Unity graphics team based in Taiwan. Each member has over 10 years of professional experience, and we have worked with Nex. Our work lives below the surface of the engine: <strong>custom volumetrics, atmospherics, foliage and water shaders, hand-rolled render passes, post-processing stacks and GPU particles</strong> — built directly on URP/SRP rather than stock components, and tuned to run on hardware as constrained as mobile VR. We are comfortable in opinionated codebases that sidestep standard Unity workflows.</p>
     <div class="chips">
       <span class="chip"><b>Volumetric fog</b> · raymarched &amp; cheap fake variants</span>
       <span class="chip"><b>SDF clouds</b> · gameplay-interactive</span>
@@ -133,7 +133,7 @@
       <span class="chip"><b>Mobile / VR optimization</b></span>
     </div>
     <div class="cta">
-      <a class="btn" href="mailto:jain60501@gmail.com">jain60501@gmail.com</a>
+      <a class="btn" href="mailto:benson@508.dev">benson@508.dev</a>
       <a class="btn ghost" href="#volumetrics">See the work ↓</a>
     </div>
   </div>
@@ -144,10 +144,10 @@
     <div class="sec-head"><span class="sec-tag">01</span><h2>Volumetrics &amp; Atmospherics</h2></div>
     <p class="sec-sub">Fog and clouds written as shaders and render features — from full per-object volumes to cheap approximations that hold up on low-end targets.</p>
     <div class="grid" data-videos='[
-      {"f":"模型體積霧.mp4","t":"Per-Object Volumetric Fog","d":"Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.","tags":["Raymarching","Depth blend","URP"]},
       {"f":"場景用假體積霧.mp4","t":"Fast “Fake” Volumetric Fog","d":"A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.","tags":["Performance","Scene fog"]},
       {"f":"雲-SDF互動.mp4","t":"SDF-Driven Interactive Clouds","d":"Cloud volumes defined by signed distance fields, deforming in response to objects moving through them.","tags":["SDF","Gameplay interaction"]},
-      {"f":"晝夜變換-Mobile-AllInOneVR.mp4","t":"Day/Night Cycle — Mobile VR","d":"Full sky and lighting transition running inside a mobile VR frame budget.","tags":["Atmosphere","Mobile VR"]}
+      {"f":"晝夜變換-Mobile-AllInOneVR.mp4","t":"Day/Night Cycle — Mobile VR","d":"Full sky and lighting transition running inside a mobile VR frame budget.","tags":["Atmosphere","Mobile VR"]},
+      {"f":"模型體積霧.mp4","t":"Per-Object Volumetric Fog","d":"Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.","tags":["Raymarching","Depth blend","URP"]}
     ]'></div>
   </div>
 </section>
@@ -220,24 +220,24 @@
     <div class="sec-head"><span class="sec-tag">07</span><h2>Stylized Rendering Range</h2></div>
     <p class="sec-sub">A sample of the broader NPR toolkit — cel, celluloid and illustration-style shading for scenes and characters — showing we can hit a specific art direction, whatever it is.</p>
     <div class="grid" data-videos='[
-      {"f":"卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4","t":"Character Toon Rendering — “Made in Abyss” Study","d":"Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.","tags":["Character","Cel shading"]},
       {"f":"卡通渲染模型場景 - [Readygo]Video 2021-04-04 18-06-54.mp4","t":"Character in Toon Scene","d":"Character and environment sharing one consistent toon lighting language.","tags":["Character","Scene integration"]},
       {"f":"插畫夢幻系Shader渲染.mp4","t":"Illustration / Dreamlike Scene Shading","d":"Painterly scene rendering aimed at an illustration look.","tags":["NPR","Art direction"]},
       {"f":"卡通賽璐璐場景模板測試2.mp4","t":"Celluloid Scene Template","d":"Reusable cel-shaded scene template: consistent lighting language across props and environment.","tags":["Cel shading","Scene template"]},
       {"f":"卡通渲染場景Shader2.mp4","t":"Toon Scene Shader","d":"Full-scene toon shading with unified outline and shadow treatment.","tags":["Toon","Outlines"]},
       {"f":"卡通賽璐璐渲染-普魯石.mp4","t":"Celluloid Render — Mineral Study","d":"Celluloid-style material study on a complex organic prop.","tags":["Cel shading","Material study"]},
       {"f":"造型物設計.mp4","t":"Prop &amp; Shape Design","d":"Shape-language design pass for stylized set pieces.","tags":["Design","Props"]},
-      {"f":"簡易NPR渲染-Mobile-AllInOneVR.mp4","t":"NPR on Mobile VR","d":"The stylized toolkit running within a mobile VR frame budget.","tags":["NPR","Mobile VR"]}
+      {"f":"簡易NPR渲染-Mobile-AllInOneVR.mp4","t":"NPR on Mobile VR","d":"The stylized toolkit running within a mobile VR frame budget.","tags":["NPR","Mobile VR"]},
+      {"f":"卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4","t":"Character Toon Rendering — “Made in Abyss” Study","d":"Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.","tags":["Character","Cel shading"]}
     ]'></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <h2>Let’s rebuild something beloved.</h2>
-    <p>Remote, contract-to-full-time works for us. We’re happy to walk through any of these systems in code, live.</p>
-    <p style="color:var(--text);font-weight:600;margin-bottom:14px">Benson · Project Manager</p>
-    <a class="btn" href="mailto:jain60501@gmail.com">jain60501@gmail.com</a>
+    <h2>Need extra VFX or graphics capacity?</h2>
+    <p>We work remotely, on long-term contracts or a single defined scope. We’re happy to walk through any of these systems in code, live.</p>
+    <p style="color:var(--text);font-weight:600;margin-bottom:14px">Benson Tsai · Project Owner</p>
+    <a class="btn" href="mailto:benson@508.dev">benson@508.dev</a>
     <div class="note">All clips captured in-engine (Unity URP/HDRP unless noted). Referenced studies credit their original authors.</div>
   </div>
 </footer>
