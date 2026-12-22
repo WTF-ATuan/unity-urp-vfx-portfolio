@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unity Graphics Team — URP/SRP · Shaders · VFX | Contact: Benson</title>
+<title>Unity VFX &amp; Technical Art | Benson Tsai</title>
 <meta name="theme-color" content="#0b0e14">
 <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235eead4'/><stop offset='1' stop-color='%23818cf8'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='%230b0e14'/><rect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='url(%23g)' stroke-width='3'/><path d='M12 42 C 20 30, 27 30, 32 36 S 44 46, 52 34' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round'/><circle cx='22' cy='20' r='4.5' fill='%235eead4'/><circle cx='40' cy='16' r='2.5' fill='%23818cf8'/></svg>">
 <style>
@@ -30,19 +30,11 @@
 
   /* ---- hero ---- */
   header{
-    padding:88px 0 56px;
+    padding:56px 0 40px;
     background:
       radial-gradient(ellipse 60% 50% at 20% 0%, rgba(94,234,212,.08), transparent),
       radial-gradient(ellipse 50% 40% at 85% 10%, rgba(129,140,248,.10), transparent);
     border-bottom:1px solid var(--border);
-  }
-  .kicker{
-    color:var(--accent);
-    font-size:13px;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    font-weight:600;
-    margin-bottom:14px;
   }
   h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
   h1 span{
@@ -50,15 +42,6 @@
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .lede{max-width:720px;margin-top:18px;color:var(--muted);font-size:17px}
-  .lede strong{color:var(--text);font-weight:600}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-  .chip{
-    font-size:13px;color:var(--text);
-    border:1px solid var(--border);
-    background:var(--bg2);
-    padding:6px 12px;border-radius:999px;
-  }
-  .chip b{color:var(--accent);font-weight:600}
   .cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .btn{
     display:inline-block;text-decoration:none;font-weight:600;font-size:15px;
@@ -66,14 +49,12 @@
     background:linear-gradient(90deg,var(--accent),var(--accent2));
     color:#0b0e14;
   }
-  .btn.ghost{background:none;border:1px solid var(--border);color:var(--text)}
 
   /* ---- sections ---- */
-  section{padding:56px 0 8px}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  section{padding:44px 0 4px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
   h2{font-size:24px;font-weight:700;letter-spacing:-.01em}
   .sec-tag{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-  .sec-sub{color:var(--muted);font-size:15px;max-width:760px;margin-bottom:26px}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
   .card{
@@ -90,7 +71,6 @@
   }
   .card .body{padding:14px 16px 16px}
   .card h3{font-size:15.5px;font-weight:650;margin-bottom:4px}
-  .card p{font-size:13.5px;color:var(--muted)}
   .card .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
   .card .tags span{
     font-size:11px;color:var(--accent);
@@ -110,7 +90,7 @@
   .note{font-size:12px;color:#5a6375;margin-top:28px}
 
   @media (max-width:640px){
-    header{padding:56px 0 40px}
+    header{padding:40px 0 32px}
     .grid{grid-template-columns:1fr}
   }
 </style>
@@ -119,22 +99,10 @@
 
 <header>
   <div class="wrap">
-    <div class="kicker">Unity Graphics Team · URP / SRP · Technical Art</div>
-    <h1>We write <span>terrain-to-sky rendering</span> from scratch:<br>fog, foliage, water, clouds, and the passes underneath them.</h1>
-    <p class="lede">We are a small, hands-on Unity graphics team based in Taiwan. Each member has over 10 years of professional experience, and we have worked with Nex. Our work lives below the surface of the engine: <strong>custom volumetrics, atmospherics, foliage and water shaders, hand-rolled render passes, post-processing stacks and GPU particles</strong> — built directly on URP/SRP rather than stock components, and tuned to run on hardware as constrained as mobile VR. We are comfortable in opinionated codebases that sidestep standard Unity workflows.</p>
-    <div class="chips">
-      <span class="chip"><b>Volumetric fog</b> · raymarched &amp; cheap fake variants</span>
-      <span class="chip"><b>SDF clouds</b> · gameplay-interactive</span>
-      <span class="chip"><b>Foliage</b> · grass &amp; canopy shading</span>
-      <span class="chip"><b>Stylized water</b> · above/underwater</span>
-      <span class="chip"><b>Custom render passes</b> · URP internals</span>
-      <span class="chip"><b>Post-processing</b> · from scratch</span>
-      <span class="chip"><b>GPU particles</b> · VFX Graph</span>
-      <span class="chip"><b>Mobile / VR optimization</b></span>
-    </div>
+    <h1>Unity <span>VFX &amp; Technical Art</span></h1>
+    <p class="lede">A small team in Taiwan, 10+ years of experience each. We have worked with Nex.</p>
     <div class="cta">
       <a class="btn" href="mailto:benson@508.dev">benson@508.dev</a>
-      <a class="btn ghost" href="#volumetrics">See the work ↓</a>
     </div>
   </div>
 </header>
@@ -142,11 +110,10 @@
 <section id="volumetrics">
   <div class="wrap">
     <div class="sec-head"><span class="sec-tag">01</span><h2>Volumetrics &amp; Atmospherics</h2></div>
-    <p class="sec-sub">Fog and clouds written as shaders and render features — from full per-object volumes to cheap approximations that hold up on low-end targets.</p>
     <div class="grid" data-videos='[
       {"f":"場景用假體積霧.mp4","t":"Fast “Fake” Volumetric Fog","d":"A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.","tags":["Performance","Scene fog"]},
       {"f":"雲-SDF互動.mp4","t":"SDF-Driven Interactive Clouds","d":"Cloud volumes defined by signed distance fields, deforming in response to objects moving through them.","tags":["SDF","Gameplay interaction"]},
-      {"f":"晝夜變換-Mobile-AllInOneVR.mp4","t":"Day/Night Cycle — Mobile VR","d":"Full sky and lighting transition running inside a mobile VR frame budget.","tags":["Atmosphere","Mobile VR"]},
+      {"f":"晝夜變換-Mobile-AllInOneVR.mp4","t":"Day/Night Cycle (Mobile VR)","d":"Full sky and lighting transition running inside a mobile VR frame budget.","tags":["Atmosphere","Mobile VR"]},
       {"f":"模型體積霧.mp4","t":"Per-Object Volumetric Fog","d":"Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.","tags":["Raymarching","Depth blend","URP"]}
     ]'></div>
   </div>
@@ -155,12 +122,11 @@
 <section id="foliage">
   <div class="wrap">
     <div class="sec-head"><span class="sec-tag">02</span><h2>Foliage &amp; Environment</h2></div>
-    <p class="sec-sub">Grass, bushes and full nature scenes with custom vegetation shading — normals, wind and lighting handled in the shader, not the asset.</p>
     <div class="grid" data-videos='[
       {"f":"卡通渲染-樹叢.mp4","t":"Stylized Tree &amp; Bush Canopy","d":"Custom foliage normals and lighting for clean, readable stylized canopies.","tags":["Foliage","Custom normals"]},
       {"f":"卡通渲染-小草.mp4","t":"Grass Shader","d":"Stylized grass with wind animation and ground blending.","tags":["Grass","Wind"]},
-      {"f":"大自然環境預覽-Mobile-AllInOneVR.mp4","t":"Nature Environment — Mobile VR","d":"A complete outdoor environment (vegetation, sky, terrain shading) running on mobile VR hardware.","tags":["Environment","Mobile VR"]},
-      {"f":"環境預覽-Mobile-AllInOneVR.mp4","t":"Environment Preview — Mobile VR","d":"A second full environment pass — lighting, sky and vegetation on the same mobile VR budget.","tags":["Environment","Mobile VR"]},
+      {"f":"大自然環境預覽-Mobile-AllInOneVR.mp4","t":"Nature Environment (Mobile VR)","d":"A complete outdoor environment (vegetation, sky, terrain shading) running on mobile VR hardware.","tags":["Environment","Mobile VR"]},
+      {"f":"環境預覽-Mobile-AllInOneVR.mp4","t":"Environment Preview (Mobile VR)","d":"A second full environment pass — lighting, sky and vegetation on the same mobile VR budget.","tags":["Environment","Mobile VR"]},
       {"f":"簡易造景.mp4","t":"Environment Composition Study","d":"Quick scene-building pass showing how the shader kit assembles into a scene.","tags":["Scene build"]}
     ]'></div>
   </div>
@@ -169,11 +135,10 @@
 <section id="water">
   <div class="wrap">
     <div class="sec-head"><span class="sec-tag">03</span><h2>Water</h2></div>
-    <p class="sec-sub">Stylized water written from scratch — surface shading, depth color, foam, and the camera transition between above and below.</p>
     <div class="grid" data-videos='[
       {"f":"卡通渲染-水3.mp4","t":"Stylized Water III","d":"Latest iteration: depth-based color, refraction, foam and specular response.","tags":["Water","Refraction","Foam"]},
       {"f":"卡通渲染-水.mp4","t":"Stylized Water I","d":"Earlier iteration of the same system — included to show progression.","tags":["Water","Iteration"]},
-      {"f":"水上水下場景變換-Mobile-AllInOneVR.mp4","t":"Above / Underwater Transition — Mobile VR","d":"Seamless camera transition across the water plane with underwater atmosphere, on mobile VR.","tags":["Underwater","Mobile VR"]}
+      {"f":"水上水下場景變換-Mobile-AllInOneVR.mp4","t":"Above / Underwater Transition (Mobile VR)","d":"Seamless camera transition across the water plane with underwater atmosphere, on mobile VR.","tags":["Underwater","Mobile VR"]}
     ]'></div>
   </div>
 </section>
@@ -181,7 +146,6 @@
 <section id="pipeline">
   <div class="wrap">
     <div class="sec-head"><span class="sec-tag">04</span><h2>Render Pipeline &amp; Post-Processing</h2></div>
-    <p class="sec-sub">The “dark arts” layer: custom passes, planar reflections, screen-space effects and tooling built directly against URP/SRP and HDRP internals.</p>
     <div class="grid" data-videos='[
       {"f":"URP-鏡子-3.mp4","t":"Planar Mirror in URP","d":"True planar reflection via a custom render pass — the kind of feature URP does not give you for free.","tags":["Custom pass","Reflection","URP"]},
       {"f":"畫面後處理-SAI覆蓋圖層Shader實現.mp4","t":"Painterly Overlay Post-Process","d":"Full-screen post effect reproducing SAI-style overlay layer blending as a shader.","tags":["Post-processing","Blend modes"]},
@@ -194,12 +158,11 @@
 <section id="materials">
   <div class="wrap">
     <div class="sec-head"><span class="sec-tag">05</span><h2>Materials &amp; Light Transport</h2></div>
-    <p class="sec-sub">Subsurface scattering, refraction and emissive tricks — lighting models written by hand, not picked from a dropdown.</p>
     <div class="grid" data-videos='[
       {"f":"材質SSS(修正效果至360度無死角).mp4","t":"View-Independent SSS","d":"Subsurface scattering corrected to hold up from any viewing angle — no dead zones.","tags":["SSS","Lighting model"]},
       {"f":"發光內部 SSS Shader.mp4","t":"Emissive-Interior SSS","d":"Materials that glow from within, combining SSS with interior emission.","tags":["SSS","Emission"]},
       {"f":"卡通渲染材質-透明琉璃2.mp4","t":"Glass &amp; Crystal Refraction","d":"Stylized transparent glaze: refraction, internal color and rim response.","tags":["Refraction","Transparency"]},
-      {"f":"簡易水晶反射折射與擾動-Mobile-AllInOneVR.mp4","t":"Crystal Reflection/Refraction — Mobile VR","d":"Reflection, refraction and distortion cheap enough for mobile VR.","tags":["Mobile VR","Refraction"]}
+      {"f":"簡易水晶反射折射與擾動-Mobile-AllInOneVR.mp4","t":"Crystal Reflection/Refraction (Mobile VR)","d":"Reflection, refraction and distortion cheap enough for mobile VR.","tags":["Mobile VR","Refraction"]}
     ]'></div>
   </div>
 </section>
@@ -207,10 +170,9 @@
 <section id="vfx">
   <div class="wrap">
     <div class="sec-head"><span class="sec-tag">06</span><h2>VFX &amp; Simulation</h2></div>
-    <p class="sec-sub">GPU particles and physical simulation — effects driven by systems, not keyframes.</p>
     <div class="grid" data-videos='[
       {"f":"物理模擬-彈簧延伸應用物體.mp4","t":"Spring Physics System","d":"Custom spring simulation extended into reusable secondary-motion components.","tags":["Simulation","Secondary motion"]},
-      {"f":"仿-鈴芽之旅的蚯蚓1.mp4","t":"“Suzume” Worm — Effect Study","d":"Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.","tags":["Effect study","Trails"]}
+      {"f":"仿-鈴芽之旅的蚯蚓1.mp4","t":"“Suzume” Worm: Effect Study","d":"Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.","tags":["Effect study","Trails"]}
     ]'></div>
   </div>
 </section>
@@ -218,16 +180,15 @@
 <section id="npr">
   <div class="wrap">
     <div class="sec-head"><span class="sec-tag">07</span><h2>Stylized Rendering Range</h2></div>
-    <p class="sec-sub">A sample of the broader NPR toolkit — cel, celluloid and illustration-style shading for scenes and characters — showing we can hit a specific art direction, whatever it is.</p>
     <div class="grid" data-videos='[
       {"f":"卡通渲染模型場景 - [Readygo]Video 2021-04-04 18-06-54.mp4","t":"Character in Toon Scene","d":"Character and environment sharing one consistent toon lighting language.","tags":["Character","Scene integration"]},
       {"f":"插畫夢幻系Shader渲染.mp4","t":"Illustration / Dreamlike Scene Shading","d":"Painterly scene rendering aimed at an illustration look.","tags":["NPR","Art direction"]},
       {"f":"卡通賽璐璐場景模板測試2.mp4","t":"Celluloid Scene Template","d":"Reusable cel-shaded scene template: consistent lighting language across props and environment.","tags":["Cel shading","Scene template"]},
       {"f":"卡通渲染場景Shader2.mp4","t":"Toon Scene Shader","d":"Full-scene toon shading with unified outline and shadow treatment.","tags":["Toon","Outlines"]},
-      {"f":"卡通賽璐璐渲染-普魯石.mp4","t":"Celluloid Render — Mineral Study","d":"Celluloid-style material study on a complex organic prop.","tags":["Cel shading","Material study"]},
+      {"f":"卡通賽璐璐渲染-普魯石.mp4","t":"Celluloid Render: Mineral Study","d":"Celluloid-style material study on a complex organic prop.","tags":["Cel shading","Material study"]},
       {"f":"造型物設計.mp4","t":"Prop &amp; Shape Design","d":"Shape-language design pass for stylized set pieces.","tags":["Design","Props"]},
       {"f":"簡易NPR渲染-Mobile-AllInOneVR.mp4","t":"NPR on Mobile VR","d":"The stylized toolkit running within a mobile VR frame budget.","tags":["NPR","Mobile VR"]},
-      {"f":"卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4","t":"Character Toon Rendering — “Made in Abyss” Study","d":"Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.","tags":["Character","Cel shading"]}
+      {"f":"卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4","t":"Character Toon Rendering: “Made in Abyss” Study","d":"Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.","tags":["Character","Cel shading"]}
     ]'></div>
   </div>
 </section>
@@ -235,7 +196,7 @@
 <footer>
   <div class="wrap">
     <h2>Need extra VFX or graphics capacity?</h2>
-    <p>We work remotely, on long-term contracts or a single defined scope. We’re happy to walk through any of these systems in code, live.</p>
+    <p>Remote. Long-term contracts or a single defined scope.</p>
     <p style="color:var(--text);font-weight:600;margin-bottom:14px">Benson Tsai · Project Owner</p>
     <a class="btn" href="mailto:benson@508.dev">benson@508.dev</a>
     <div class="note">All clips captured in-engine (Unity URP/HDRP unless noted). Referenced studies credit their original authors.</div>
@@ -250,8 +211,8 @@
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML =
-        '<video muted loop playsinline preload="metadata" src="' + encodeURIComponent(v.f) + '"></video>' +
-        '<div class="body"><h3>' + v.t + '</h3><p>' + v.d + '</p>' +
+        '<video muted loop playsinline preload="metadata" aria-label="' + v.d.replace(/"/g, '&quot;') + '" src="' + encodeURIComponent(v.f) + '"></video>' +
+        '<div class="body"><h3>' + v.t + '</h3>' +
         '<div class="tags">' + v.tags.map(t => '<span>' + t + '</span>').join('') + '</div></div>';
       grid.appendChild(card);
     });
