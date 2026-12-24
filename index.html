@@ -42,6 +42,8 @@
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .lede{max-width:720px;margin-top:18px;color:var(--muted);font-size:17px}
+  .lede.first{color:var(--text)}
+  .lede + .lede{margin-top:12px}
   .cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .btn{
     display:inline-block;text-decoration:none;font-weight:600;font-size:15px;
@@ -132,7 +134,9 @@
 <header>
   <div class="wrap">
     <h1><span>VFX &amp; Technical Art</span></h1>
-    <p class="lede">A small team in Taiwan, 10+ years of experience each. Long-term project work with HTC and Nex.</p>
+    <p class="lede first">We're a small team in Taiwan making real-time VFX, shaders and technical art for games, VR and mixed reality. Each of us has 10+ years of experience, and we've worked long-term with HTC and Nex.</p>
+    <p class="lede">We can take an effect from first look to final optimization: simulation, shaders, lighting, and getting it to run on mobile VR hardware. Our background also covers film, commercials and projection mapping.</p>
+    <p class="lede">Bring us in for a single effect, or as ongoing capacity alongside your team.</p>
     <div class="cta">
       <a class="btn" href="mailto:benson@508.dev">benson@508.dev</a>
     </div>
