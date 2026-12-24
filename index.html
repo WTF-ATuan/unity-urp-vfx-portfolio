@@ -99,6 +99,10 @@
   .set .mosaic span{position:relative;overflow:hidden;background:#000}
   .set .mosaic span:last-child:nth-child(odd){grid-column:span 2}
   .set .mosaic span:hover img{opacity:1}
+  .set .mosaic span[data-more]::after{
+    content:attr(data-more);position:absolute;inset:0;display:grid;place-items:center;
+    background:rgba(11,14,20,.6);font-size:17px;font-weight:650;
+  }
   .set .body{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .set .body em{flex:none;font-style:normal;font-size:12.5px;font-weight:600;color:var(--accent)}
   .card:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
@@ -165,22 +169,87 @@
 
 <nav class="tabs">
   <div class="wrap" role="tablist" aria-label="Portfolio">
-    <button role="tab" id="tab-game" data-tab="game" aria-controls="panel-game" aria-selected="true">Technical Art</button>
+    <button role="tab" id="tab-game" data-tab="game" aria-controls="panel-game" aria-selected="true">Game VFX &amp; Tech Art</button>
     <button role="tab" id="tab-visual" data-tab="visual" aria-controls="panel-visual" aria-selected="false" tabindex="-1">Unreal &amp; Television</button>
   </div>
 </nav>
 
 <main id="panel-game" role="tabpanel" aria-labelledby="tab-game">
   <div class="wrap">
-    <!-- Hidden while empty: add clips here and the section shows up. -->
     <section id="game-vfx">
       <h2>Game VFX</h2>
-      <div class="grid" data-videos='[]'></div>
+      <div class="grid" data-videos='[
+        {"t": "Ultimate Skills", "set": [
+          {"f": "clips/ult-face-blindness.mp4", "t": "Face Blindness", "d": "Shattered portraits and blue butterflies burst across the scene."},
+          {"f": "clips/ult-hyperthymesia.mp4", "t": "Hyperthymesia", "d": "Green geometric tunnel and flying shards."},
+          {"f": "clips/ult-made-family.mp4", "t": "Made Family", "d": "Glass shards around a glowing lens, then a red flare."},
+          {"f": "clips/ult-obsession.mp4", "t": "Obsession", "d": "Violet crystal shards surround the target."},
+          {"f": "clips/ult-severed-limb.mp4", "t": "Severed Limb", "d": "Inverted flash followed by crossing blood slashes."},
+          {"f": "clips/ult-hemineglect.mp4", "t": "Hemispatial Neglect", "d": "Prismatic burst with radial distortion."},
+          {"f": "clips/ult-blindness.mp4", "t": "Blindness", "d": "A glowing eye opens before a white-blue slash."},
+          {"f": "clips/ult-alien-hand.mp4", "t": "Alien Hand", "d": "Ghostly line-drawn hands swirl around the target."},
+          {"f": "clips/ult-derealization.mp4", "t": "Derealization", "d": "Film strips fly past and shatter in chromatic light."}
+        ]},
+        {"t": "Skill &amp; Status FX", "set": [
+          {"f": "clips/beast-delusion.mp4", "t": "Beast Delusion", "d": "A spectral wolf head lunges out of blood splashes."},
+          {"f": "clips/light-ribbon.mp4", "t": "Light Ribbon", "d": "A flowing ribbon of light sweeps across the scene."},
+          {"f": "clips/plush-chainsaw.mp4", "t": "Plush Chainsaw", "d": "A plush bear swings a bloody chainsaw."},
+          {"f": "clips/slash-burst.mp4", "t": "Slash Burst", "d": "Bright arcs and crossing light blades."},
+          {"f": "clips/ink-smoke.mp4", "t": "Ink Smoke", "d": "Swirling ink-like smoke around a character."},
+          {"f": "clips/smoke-safe.mp4", "t": "Smoke Safe", "d": "Curling stylized smoke around a safe door."}
+        ]},
+        {"t": "Sword Slash FX", "set": [
+          {"f": "clips/cross-slash.mp4", "t": "Cross Slash", "d": "Crossing blue flame slashes."},
+          {"f": "clips/ring-slash.mp4", "t": "Ring Slash", "d": "Blue flame slashes forming a ring."},
+          {"f": "clips/slash-violet.mp4", "t": "Violet Slash", "d": "Dark violet slash with particles."},
+          {"f": "clips/slash-crow.mp4", "t": "Crow Slash", "d": "Feathered teal slash with an orange edge."},
+          {"f": "clips/slash-shadowfire.mp4", "t": "Shadowfire Slash", "d": "Shadow flame slash in several colors."},
+          {"f": "clips/dark-slash.mp4", "t": "Dark Teal Slash", "d": "Hand-painted teal slash texture in motion."},
+          {"f": "clips/slash-basic.mp4", "t": "Basic Slash", "d": "A clean orange slash arc."},
+          {"f": "clips/slash-azure.mp4", "t": "Azure Slash", "d": "A stylized blue ring slash."},
+          {"f": "clips/sword-character.mp4", "t": "Swordswoman Test Scene", "d": "Character with floating blade and light trails."}
+        ]},
+        {"t": "“Demon Slayer” Effect Studies", "set": [
+          {"f": "clips/fire-dance-forest.mp4", "t": "Fire Dance in Forest", "d": "Flame ring lighting up a dark forest."},
+          {"f": "clips/fire-dance.mp4", "t": "Fire Dance", "d": "Stylized flame ring with embers."},
+          {"f": "clips/water-breathing.mp4", "t": "Water Breathing", "d": "Stylized water stroke with white foam."},
+          {"f": "clips/water-spiral.mp4", "t": "Water Trail: Spiral", "d": "3D trail water strands in a spiral."},
+          {"f": "clips/water-trail.mp4", "t": "Water Trail", "d": "3D trail water strands following a path."}
+        ]},
+        {"t": "Impact &amp; Energy FX", "set": [
+          {"f": "clips/portal-burst.mp4", "t": "Portal Burst", "d": "Blue energy bursts over a forest."},
+          {"f": "clips/energy-ring.mp4", "t": "Energy Ring", "d": "An expanding electric ring."},
+          {"f": "clips/fire-tornado.mp4", "t": "Fire Tornado", "d": "A spinning column of fire and wind trails."},
+          {"f": "clips/lightning-strike.mp4", "t": "Lightning Strike", "d": "Violet lightning trails striking around."},
+          {"f": "clips/anime-hit.mp4", "t": "Anime Hit Flash", "d": "Sharp anime-style hit sparks."}
+        ]},
+        {"t": "Splash &amp; Organic FX", "set": [
+          {"f": "clips/blood-splash.mp4", "t": "Blood Splash", "d": "Stylized blood splashes across the scene."},
+          {"f": "clips/blood-orbs.mp4", "t": "Liquid Orbs", "d": "Merging and splitting liquid orbs."},
+          {"f": "clips/toon-tentacles.mp4", "t": "Toon Tentacles", "d": "Cel-shaded tentacles writhing out of the floor."}
+        ]}
+      ]'></div>
     </section>
 
     <section id="technical-art">
       <h2>Technical Art <small>Interactive Simulation</small></h2>
       <div class="grid" data-videos='[
+        {"t": "Judgment Hall Environment", "set": [
+          {"f": "clips/hall-table.mp4", "t": "Judgment Hall: Table", "d": "Camera moves along a long table under stage light."},
+          {"f": "clips/hall-dolly.mp4", "t": "Judgment Hall: Wide", "d": "Wide move across the hall with bokeh light."}
+        ]},
+        {"t": "Post-Processing &amp; Camera FX", "set": [
+          {"f": "clips/post-condemned.mp4", "t": "Verdict Cut-In", "d": "Radial blur into a red character cut-in."},
+          {"f": "clips/post-chromatic.mp4", "t": "Chromatic Focus", "d": "Chromatic aberration and focus shift across the scene."},
+          {"f": "視覺極速感的鏡頭效果.mp4", "t": "High-Speed Camera FX", "d": "Screen-space speed effect: radial distortion and streaking driven by camera velocity.", "tags": ["Screen-space", "Camera FX"]},
+          {"f": "畫面後處理-SAI覆蓋圖層Shader實現.mp4", "t": "Painterly Overlay Post-Process", "d": "Full-screen post effect reproducing SAI-style overlay layer blending as a shader.", "tags": ["Post-processing", "Blend modes"]}
+        ]},
+        {"t": "Character &amp; Creature Rendering", "set": [
+          {"f": "clips/light-creature.mp4", "t": "Creature of Light", "d": "A glowing feathered creature floating in the sky."},
+          {"f": "clips/toon-slime.mp4", "t": "Toon Slime", "d": "Glossy toon slimes compared with reference art."},
+          {"f": "clips/toon-magnet.mp4", "t": "Toon Metal", "d": "Cel-shaded metal with adjustable tint."},
+          {"f": "clips/jellyfish.mp4", "t": "Jellyfish Material", "d": "Realistic translucent jellyfish material."}
+        ]},
         {"t": "Material &amp; Shader Studies", "set": [
           {"f": "卡通渲染材質-透明琉璃2.mp4", "t": "Glass &amp; Crystal Refraction", "d": "Stylized transparent glaze: refraction, internal color and rim response.", "tags": ["Refraction", "Transparency"]},
           {"f": "發光內部 SSS Shader.mp4", "t": "Emissive-Interior SSS", "d": "Materials that glow from within, combining SSS with interior emission.", "tags": ["SSS", "Emission"]},
@@ -206,10 +275,8 @@
         ]},
         {"f": "物理模擬-彈簧延伸應用物體.mp4", "t": "Spring Physics System", "d": "Custom spring simulation extended into reusable secondary-motion components.", "tags": ["Simulation", "Secondary motion"]},
         {"f": "仿-鈴芽之旅的蚯蚓1.mp4", "t": "“Suzume” Worm: Effect Study", "d": "Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.", "tags": ["Effect study", "Trails"]},
-        {"f": "視覺極速感的鏡頭效果.mp4", "t": "High-Speed Camera FX", "d": "Screen-space speed effect: radial distortion and streaking driven by camera velocity.", "tags": ["Screen-space", "Camera FX"]},
         {"f": "模型體積霧.mp4", "t": "Per-Object Volumetric Fog", "d": "Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.", "tags": ["Raymarching", "Depth blend"]},
-        {"f": "場景用假體積霧.mp4", "t": "Fast “Fake” Volumetric Fog", "d": "A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.", "tags": ["Performance", "Scene fog"]},
-        {"f": "畫面後處理-SAI覆蓋圖層Shader實現.mp4", "t": "Painterly Overlay Post-Process", "d": "Full-screen post effect reproducing SAI-style overlay layer blending as a shader.", "tags": ["Post-processing", "Blend modes"]}
+        {"f": "場景用假體積霧.mp4", "t": "Fast “Fake” Volumetric Fog", "d": "A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.", "tags": ["Performance", "Scene fog"]}
       ]'></div>
     </section>
   </div>
@@ -299,7 +366,7 @@
       card.setAttribute('role', 'button');
       card.innerHTML = item.set
         ? '<div class="media">' + video + '<div class="mosaic">' +
-          item.set.slice(1).map((c, i) => '<span data-clip="' + (i + 1) + '" title="' + c.t + '"><img loading="lazy" alt="" src="' + poster(c) + '"></span>').join('') +
+          item.set.slice(1, 5).map((c, i) => '<span' + (i === 3 && item.set.length > 5 ? ' data-more="+' + (item.set.length - 5) + '"' : '') + ' data-clip="' + (i + 1) + '" title="' + c.t + '"><img loading="lazy" alt="" src="' + poster(c) + '"></span>').join('') +
           '</div></div><div class="body"><h3>' + item.t + '</h3><em>' + item.set.length + ' clips</em></div>'
         : video + '<div class="body"><h3>' + item.t + '</h3></div>';
       card.item = item;
