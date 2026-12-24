@@ -90,6 +90,26 @@
     padding:2px 8px;border-radius:999px;
   }
 
+  .card{cursor:zoom-in}
+  .card:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+
+  /* ---- lightbox ---- */
+  .lightbox{
+    border:0;padding:0;margin:auto;background:none;color:var(--text);
+    width:min(94vw,1280px);max-width:none;max-height:none;overflow:visible;
+  }
+  .lightbox::backdrop{background:rgba(4,6,10,.9)}
+  .lightbox video{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000;border-radius:10px}
+  .lightbox .bar{display:flex;align-items:center;gap:10px;padding-top:14px}
+  .lightbox .bar h3{flex:1;min-width:0;font-size:17px;font-weight:650;line-height:1.35}
+  .lightbox .bar button{
+    flex:none;width:44px;height:44px;border-radius:10px;cursor:pointer;
+    border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;line-height:1;
+  }
+  .lightbox .bar button:hover{border-color:#31405c}
+  .lightbox .bar button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  body.locked{overflow:hidden}
+
   /* ---- footer ---- */
   footer{
     margin-top:72px;padding:56px 0 72px;
@@ -285,6 +305,16 @@
   </div>
 </footer>
 
+<dialog class="lightbox" aria-labelledby="lb-title">
+  <video controls muted loop playsinline></video>
+  <div class="bar">
+    <h3 id="lb-title"></h3>
+    <button type="button" data-act="prev" aria-label="Previous clip">&#8592;</button>
+    <button type="button" data-act="next" aria-label="Next clip">&#8594;</button>
+    <button type="button" data-act="close" aria-label="Close">&#10005;</button>
+  </div>
+</dialog>
+
 <script>
   // Build video cards from data-videos JSON so filenames stay in one place.
   document.querySelectorAll('.grid[data-videos]').forEach(grid => {
@@ -292,6 +322,8 @@
     items.forEach(v => {
       const card = document.createElement('div');
       card.className = 'card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
       card.innerHTML =
         '<video muted loop playsinline preload="none"' + (v.fit === 'contain' ? ' class="contain"' : '') +
         ' poster="posters/' + encodeURIComponent(v.f.split('/').pop().replace(/\.mp4$/, '.jpg')) + '" aria-label="' + v.d.replace(/"/g, '&quot;') + '" src="' + v.f.split('/').map(encodeURIComponent).join('/') + '"></video>' +
@@ -330,17 +362,66 @@
   window.addEventListener('hashchange', fromHash);
   fromHash();
 
+  const lightbox = document.querySelector('.lightbox');
+
   // Autoplay only what's on screen; pause the rest.
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       const vid = e.target;
-      if (e.isIntersecting) { vid.play().catch(()=>{}); }
+      if (e.isIntersecting && !lightbox.open) { vid.play().catch(()=>{}); }
       else { vid.pause(); }
     });
   }, { threshold: 0.35 });
-  document.querySelectorAll('video').forEach(v => {
-    io.observe(v);
-    v.addEventListener('click', () => v.paused ? v.play() : v.pause());
+  const cardVideos = [...document.querySelectorAll('.card video')];
+  cardVideos.forEach(v => io.observe(v));
+
+  // Lightbox: click a card for the full, uncropped frame. Arrows stay within the current tab.
+  const big = lightbox.querySelector('video');
+  let current = null;
+  function show(card) {
+    const v = card.querySelector('video');
+    current = card;
+    big.poster = v.poster;
+    big.src = v.src;
+    document.getElementById('lb-title').textContent = card.querySelector('h3').textContent;
+    big.play().catch(()=>{});
+  }
+  function openCard(card) {
+    cardVideos.forEach(v => v.pause());
+    document.body.classList.add('locked');
+    lightbox.showModal();
+    show(card);
+  }
+  function step(n) {
+    const cards = [...current.closest('main').querySelectorAll('.card')];
+    show(cards[(cards.indexOf(current) + n + cards.length) % cards.length]);
+  }
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => openCard(card));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(card); }
+    });
+  });
+  lightbox.addEventListener('click', e => {
+    const act = e.target.dataset.act;
+    if (act === 'prev') step(-1);
+    else if (act === 'next') step(1);
+    else if (act === 'close' || e.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();   // otherwise the focused player seeks
+    step(e.key === 'ArrowRight' ? 1 : -1);
+  }, true);
+  lightbox.addEventListener('close', () => {
+    big.pause();
+    big.removeAttribute('src');
+    big.load();
+    document.body.classList.remove('locked');
+    current.focus({ preventScroll: true });
+    current.scrollIntoView({ block: 'nearest' });
+    // Re-observe so whatever is on screen starts playing again.
+    cardVideos.forEach(v => { io.unobserve(v); io.observe(v); });
   });
 </script>
 
