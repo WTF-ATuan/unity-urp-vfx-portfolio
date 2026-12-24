@@ -87,16 +87,29 @@
   .card .body{padding:10px 12px 12px}
   .card h3{font-size:13.5px;font-weight:600;line-height:1.35}
 
-  .card{cursor:zoom-in}
+  .card{cursor:zoom-in;position:relative}
+  .card .badge{
+    position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:999px;
+    background:rgba(11,14,20,.82);color:var(--text);font-size:12px;font-weight:600;
+  }
   .card:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 
   /* ---- lightbox ---- */
   .lightbox{
     border:0;padding:0;margin:auto;background:none;color:var(--text);
-    width:min(94vw,1280px);max-width:none;max-height:none;overflow:visible;
+    width:min(94vw,1280px,calc(78vh * 16 / 9));max-width:none;max-height:none;overflow:visible;
   }
   .lightbox::backdrop{background:rgba(4,6,10,.9)}
-  .lightbox video{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000;border-radius:10px}
+  .lightbox .track{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+    scrollbar-width:none;border-radius:10px;
+  }
+  .lightbox .track::-webkit-scrollbar{display:none}
+  .lightbox .track video{
+    flex:0 0 100%;width:100%;min-width:0;aspect-ratio:16/9;object-fit:contain;display:block;
+    scroll-snap-align:center;scroll-snap-stop:always;background:#000;
+  }
+  .lightbox .count{flex:none;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
   .lightbox .bar{display:flex;align-items:center;gap:10px;padding-top:14px}
   .lightbox .bar h3{flex:1;min-width:0;font-size:17px;font-weight:650;line-height:1.35}
   .lightbox .bar button{
@@ -165,20 +178,22 @@
         {"f": "視覺極速感的鏡頭效果.mp4", "t": "High-Speed Camera FX", "d": "Screen-space speed effect: radial distortion and streaking driven by camera velocity.", "tags": ["Screen-space", "Camera FX"]},
         {"f": "模型體積霧.mp4", "t": "Per-Object Volumetric Fog", "d": "Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.", "tags": ["Raymarching", "Depth blend"]},
         {"f": "卡通渲染-水3.mp4", "t": "Stylized Water III", "d": "Latest iteration: depth-based color, refraction, foam and specular response.", "tags": ["Water", "Refraction", "Foam"]},
-        {"f": "卡通渲染材質-透明琉璃2.mp4", "t": "Glass &amp; Crystal Refraction", "d": "Stylized transparent glaze: refraction, internal color and rim response.", "tags": ["Refraction", "Transparency"]},
-        {"f": "發光內部 SSS Shader.mp4", "t": "Emissive-Interior SSS", "d": "Materials that glow from within, combining SSS with interior emission.", "tags": ["SSS", "Emission"]},
+        {"t": "Material &amp; Shader Studies", "set": [
+          {"f": "卡通渲染材質-透明琉璃2.mp4", "t": "Glass &amp; Crystal Refraction", "d": "Stylized transparent glaze: refraction, internal color and rim response.", "tags": ["Refraction", "Transparency"]},
+          {"f": "發光內部 SSS Shader.mp4", "t": "Emissive-Interior SSS", "d": "Materials that glow from within, combining SSS with interior emission.", "tags": ["SSS", "Emission"]},
+          {"f": "材質SSS(修正效果至360度無死角).mp4", "t": "View-Independent SSS", "d": "Subsurface scattering corrected to hold up from any viewing angle — no dead zones.", "tags": ["SSS", "Lighting model"]},
+          {"f": "插畫夢幻系Shader渲染.mp4", "t": "Illustration / Dreamlike Scene Shading", "d": "Painterly scene rendering aimed at an illustration look.", "tags": ["NPR", "Art direction"]},
+          {"f": "卡通賽璐璐渲染-普魯石.mp4", "t": "Celluloid Render: Mineral Study", "d": "Celluloid-style material study on a complex organic prop.", "tags": ["Cel shading", "Material study"]}
+        ]},
         {"f": "場景用假體積霧.mp4", "t": "Fast “Fake” Volumetric Fog", "d": "A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.", "tags": ["Performance", "Scene fog"]},
         {"f": "卡通渲染-水.mp4", "t": "Stylized Water I", "d": "Earlier iteration of the same system — included to show progression.", "tags": ["Water", "Iteration"]},
         {"f": "卡通渲染-小草.mp4", "t": "Grass Shader", "d": "Stylized grass with wind animation and ground blending.", "tags": ["Grass", "Wind"]},
         {"f": "卡通渲染-樹叢.mp4", "t": "Stylized Tree &amp; Bush Canopy", "d": "Custom foliage normals and lighting for clean, readable stylized canopies.", "tags": ["Foliage", "Custom normals"]},
-        {"f": "材質SSS(修正效果至360度無死角).mp4", "t": "View-Independent SSS", "d": "Subsurface scattering corrected to hold up from any viewing angle — no dead zones.", "tags": ["SSS", "Lighting model"]},
         {"f": "畫面後處理-SAI覆蓋圖層Shader實現.mp4", "t": "Painterly Overlay Post-Process", "d": "Full-screen post effect reproducing SAI-style overlay layer blending as a shader.", "tags": ["Post-processing", "Blend modes"]},
-        {"f": "插畫夢幻系Shader渲染.mp4", "t": "Illustration / Dreamlike Scene Shading", "d": "Painterly scene rendering aimed at an illustration look.", "tags": ["NPR", "Art direction"]},
         {"f": "卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4", "t": "Character Toon Rendering: “Made in Abyss” Study", "d": "Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.", "tags": ["Character", "Cel shading"]},
         {"f": "卡通渲染模型場景 - [Readygo]Video 2021-04-04 18-06-54.mp4", "t": "Character in Toon Scene", "d": "Character and environment sharing one consistent toon lighting language.", "tags": ["Character", "Scene integration"]},
         {"f": "卡通賽璐璐場景模板測試2.mp4", "t": "Celluloid Scene Template", "d": "Reusable cel-shaded scene template: consistent lighting language across props and environment.", "tags": ["Cel shading", "Scene template"]},
         {"f": "卡通渲染場景Shader2.mp4", "t": "Toon Scene Shader", "d": "Full-scene toon shading with unified outline and shadow treatment.", "tags": ["Toon", "Outlines"]},
-        {"f": "卡通賽璐璐渲染-普魯石.mp4", "t": "Celluloid Render: Mineral Study", "d": "Celluloid-style material study on a complex organic prop.", "tags": ["Cel shading", "Material study"]},
         {"f": "造型物設計.mp4", "t": "Prop &amp; Shape Design", "d": "Shape-language design pass for stylized set pieces.", "tags": ["Design", "Props"]}
       ]'></div>
     </section>
@@ -235,9 +250,10 @@
 </footer>
 
 <dialog class="lightbox" aria-labelledby="lb-title">
-  <video controls muted loop playsinline></video>
+  <div class="track"></div>
   <div class="bar">
-    <h3 id="lb-title"></h3>
+    <h3 id="lb-title" aria-live="polite"></h3>
+    <span class="count"></span>
     <button type="button" data-act="prev" aria-label="Previous clip">&#8592;</button>
     <button type="button" data-act="next" aria-label="Next clip">&#8594;</button>
     <button type="button" data-act="close" aria-label="Close">&#10005;</button>
@@ -249,15 +265,19 @@
   document.querySelectorAll('.grid[data-videos]').forEach(grid => {
     const items = JSON.parse(grid.dataset.videos);
     grid.closest('section').hidden = !items.length;
-    items.forEach(v => {
+    items.forEach(item => {
+      // A card is one clip, or a "set" whose first clip is the cover.
+      const v = item.set ? item.set[0] : item;
       const card = document.createElement('div');
       card.className = 'card';
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
       card.innerHTML =
         '<video muted loop playsinline preload="none"' + (v.fit === 'contain' ? ' class="contain"' : '') +
-        ' poster="posters/' + encodeURIComponent(v.f.split('/').pop().replace(/\.mp4$/, '.jpg')) + '" aria-label="' + v.d.replace(/"/g, '&quot;') + '" src="previews/' + encodeURIComponent(v.f.split('/').pop()) + '" data-full="' + v.f.split('/').map(encodeURIComponent).join('/') + '"></video>' +
-        '<div class="body"><h3>' + v.t + '</h3></div>';
+        ' poster="posters/' + encodeURIComponent(v.f.split('/').pop().replace(/\.mp4$/, '.jpg')) + '" aria-label="' + v.d.replace(/"/g, '&quot;') + '" src="previews/' + encodeURIComponent(v.f.split('/').pop()) + '"></video>' +
+        (item.set ? '<span class="badge">' + item.set.length + ' clips</span>' : '') +
+        '<div class="body"><h3>' + item.t + '</h3></div>';
+      card.item = item;
       grid.appendChild(card);
     });
   });
@@ -304,27 +324,56 @@
   const cardVideos = [...document.querySelectorAll('.card video')];
   cardVideos.forEach(v => io.observe(v));
 
-  // Lightbox: click a card for the full, uncropped frame. Cards play light previews; this loads the original. Arrows stay within the section.
-  const big = lightbox.querySelector('video');
-  let current = null;
-  function show(card) {
-    const v = card.querySelector('video');
-    current = card;
-    big.poster = v.poster;
-    big.src = v.dataset.full;
-    document.getElementById('lb-title').textContent = card.querySelector('h3').textContent;
-    big.play().catch(()=>{});
+  // Lightbox: a swipeable track of full, uncropped clips.
+  // A set opens its own clips; a single clip opens alongside the other singles in its section.
+  const track = lightbox.querySelector('.track');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let opener = null, clips = [], at = 0, settle;
+  function plain(html) { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; }
+  function activate(i) {
+    at = i;
+    [...track.children].forEach((v, n) => {
+      if (n !== i) { v.pause(); return; }
+      if (!v.src) v.src = clips[n].f.split('/').map(encodeURIComponent).join('/');
+      v.play().catch(()=>{});
+    });
+    document.getElementById('lb-title').textContent = plain(clips[i].t);
+    lightbox.querySelector('.count').textContent = (i + 1) + ' / ' + clips.length;
+  }
+  function goTo(i, smooth) {
+    activate(i);
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
   }
   function openCard(card) {
+    opener = card;
+    const singles = [...card.closest('section').querySelectorAll('.card')].map(c => c.item).filter(i => !i.set);
+    clips = card.item.set || singles;
+    track.replaceChildren(...clips.map(c => {
+      const v = document.createElement('video');
+      v.controls = v.muted = v.loop = v.playsInline = true;
+      v.preload = 'none';
+      v.poster = 'posters/' + encodeURIComponent(c.f.split('/').pop().replace(/\.mp4$/, '.jpg'));
+      return v;
+    }));
     cardVideos.forEach(v => v.pause());
     document.body.classList.add('locked');
     lightbox.showModal();
-    show(card);
+    goTo(card.item.set ? 0 : singles.indexOf(card.item));
   }
   function step(n) {
-    const cards = [...current.closest('section').querySelectorAll('.card')];
-    show(cards[(cards.indexOf(current) + n + cards.length) % cards.length]);
+    const next = (at + n + clips.length) % clips.length;
+    goTo(next, Math.abs(next - at) === 1);
   }
+  // Swiping scrolls the track; once it settles, play whichever clip is in view.
+  track.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      if (!lightbox.open) return;
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== at) activate(i);
+    }, 90);
+  });
+  window.addEventListener('resize', () => { if (lightbox.open) goTo(at); });
   document.querySelectorAll('.card').forEach(card => {
     card.addEventListener('click', () => openCard(card));
     card.addEventListener('keydown', e => {
@@ -343,12 +392,11 @@
     step(e.key === 'ArrowRight' ? 1 : -1);
   }, true);
   lightbox.addEventListener('close', () => {
-    big.pause();
-    big.removeAttribute('src');
-    big.load();
+    [...track.children].forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+    track.replaceChildren();
     document.body.classList.remove('locked');
-    current.focus({ preventScroll: true });
-    current.scrollIntoView({ block: 'nearest' });
+    opener.focus({ preventScroll: true });
+    opener.scrollIntoView({ block: 'nearest' });
     // Re-observe so whatever is on screen starts playing again.
     cardVideos.forEach(v => { io.unobserve(v); io.observe(v); });
   });
