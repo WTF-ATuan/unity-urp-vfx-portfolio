@@ -194,20 +194,22 @@
           {"f": "卡通渲染模型場景 - [Readygo]Video 2021-04-04 18-06-54.mp4", "t": "Character in Toon Scene", "d": "Character and environment sharing one consistent toon lighting language.", "tags": ["Character", "Scene integration"]},
           {"f": "卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4", "t": "Character Toon Rendering: “Made in Abyss” Study", "d": "Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.", "tags": ["Character", "Cel shading"]}
         ]},
-        {"t": "Stylized Water", "set": [
+        {"t": "Water &amp; Clouds", "set": [
           {"f": "卡通渲染-水3.mp4", "t": "Stylized Water III", "d": "Latest iteration: depth-based color, refraction, foam and specular response.", "tags": ["Water", "Refraction", "Foam"]},
+          {"f": "雲-SDF互動.mp4", "t": "SDF-Driven Interactive Clouds", "d": "Cloud volumes defined by signed distance fields, deforming in response to objects moving through them.", "tags": ["SDF", "Gameplay interaction"]},
           {"f": "卡通渲染-水.mp4", "t": "Stylized Water I", "d": "Earlier iteration of the same system — included to show progression.", "tags": ["Water", "Iteration"]}
         ]},
+        {"t": "Foliage &amp; Prop Design", "set": [
+          {"f": "造型物設計.mp4", "t": "Prop &amp; Shape Design", "d": "Shape-language design pass for stylized set pieces.", "tags": ["Design", "Props"]},
+          {"f": "卡通渲染-小草.mp4", "t": "Grass Shader", "d": "Stylized grass with wind animation and ground blending.", "tags": ["Grass", "Wind"]},
+          {"f": "卡通渲染-樹叢.mp4", "t": "Stylized Tree &amp; Bush Canopy", "d": "Custom foliage normals and lighting for clean, readable stylized canopies.", "tags": ["Foliage", "Custom normals"]}
+        ]},
         {"f": "物理模擬-彈簧延伸應用物體.mp4", "t": "Spring Physics System", "d": "Custom spring simulation extended into reusable secondary-motion components.", "tags": ["Simulation", "Secondary motion"]},
-        {"f": "雲-SDF互動.mp4", "t": "SDF-Driven Interactive Clouds", "d": "Cloud volumes defined by signed distance fields, deforming in response to objects moving through them.", "tags": ["SDF", "Gameplay interaction"]},
         {"f": "仿-鈴芽之旅的蚯蚓1.mp4", "t": "“Suzume” Worm: Effect Study", "d": "Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.", "tags": ["Effect study", "Trails"]},
         {"f": "視覺極速感的鏡頭效果.mp4", "t": "High-Speed Camera FX", "d": "Screen-space speed effect: radial distortion and streaking driven by camera velocity.", "tags": ["Screen-space", "Camera FX"]},
         {"f": "模型體積霧.mp4", "t": "Per-Object Volumetric Fog", "d": "Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.", "tags": ["Raymarching", "Depth blend"]},
         {"f": "場景用假體積霧.mp4", "t": "Fast “Fake” Volumetric Fog", "d": "A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.", "tags": ["Performance", "Scene fog"]},
-        {"f": "卡通渲染-小草.mp4", "t": "Grass Shader", "d": "Stylized grass with wind animation and ground blending.", "tags": ["Grass", "Wind"]},
-        {"f": "卡通渲染-樹叢.mp4", "t": "Stylized Tree &amp; Bush Canopy", "d": "Custom foliage normals and lighting for clean, readable stylized canopies.", "tags": ["Foliage", "Custom normals"]},
-        {"f": "畫面後處理-SAI覆蓋圖層Shader實現.mp4", "t": "Painterly Overlay Post-Process", "d": "Full-screen post effect reproducing SAI-style overlay layer blending as a shader.", "tags": ["Post-processing", "Blend modes"]},
-        {"f": "造型物設計.mp4", "t": "Prop &amp; Shape Design", "d": "Shape-language design pass for stylized set pieces.", "tags": ["Design", "Props"]}
+        {"f": "畫面後處理-SAI覆蓋圖層Shader實現.mp4", "t": "Painterly Overlay Post-Process", "d": "Full-screen post effect reproducing SAI-style overlay layer blending as a shader.", "tags": ["Post-processing", "Blend modes"]}
       ]'></div>
     </section>
   </div>
@@ -218,19 +220,23 @@
     <section id="unreal-visual">
       <h2>Unreal Visual</h2>
       <div class="grid" data-videos='[
-        {"f": "clips/flame-dissolve.mp4", "t": "Paper Effigy Flame &amp; Dissolve", "d": "Hand-triggered flame, aura and dissolve effects with cloth simulation in mixed reality.", "tags": ["Flame", "Dissolve", "Cloth"]},
+        {"t": "Eastern Horror Scenes", "set": [
+          {"f": "clips/flame-dissolve.mp4", "t": "Paper Effigy Flame &amp; Dissolve", "d": "Hand-triggered flame, aura and dissolve effects with cloth simulation in mixed reality.", "tags": ["Flame", "Dissolve", "Cloth"]},
+          {"f": "clips/stone-dial.mp4", "t": "Stone Dial Mechanism", "d": "Glowing glyphs lift off a stone dial as it breaks and rotates.", "tags": ["Text FX", "Rigid body"]},
+          {"f": "clips/ribbon-bride.mp4", "t": "Ribbon &amp; Cloth Reveal", "d": "Ribbons burst from a shrine with cloth simulation and gathering particles.", "tags": ["Ribbon", "Cloth", "Particles"]},
+          {"f": "clips/chain-sim.mp4", "t": "Chain Simulation", "d": "Chains strain and break around a glowing core.", "tags": ["Chains", "Rigid body"]}
+        ]},
+        {"t": "Tablet AR Experiences", "set": [
+          {"f": "clips/ar-haunted-house.mp4", "t": "Haunted House Build-Up", "d": "Two printed cards merge into one haunted house on a tablet, with sparkle trails.", "tags": ["Build-up FX", "Baked lighting"]},
+          {"f": "clips/ar-baseball.mp4", "t": "Baseball Screen Break", "d": "A baseball smashes through the tablet screen with glass shards and glitch.", "tags": ["Rigid body", "Glitch"]},
+          {"f": "clips/ar-card-battle.mp4", "t": "AR Card Battle", "d": "Trading cards spawn creatures that fight on the table.", "tags": ["UI animation", "VFX"]},
+          {"f": "clips/ar-rocket.mp4", "t": "Rocket Assembly &amp; Launch", "d": "A rocket assembles, launches and separates its stages in the room.", "tags": ["3D UI", "Animation"]}
+        ]},
         {"f": "clips/mech-lighting.mp4", "t": "Mech Hangar", "d": "Lighting, shaders and render setup for a mixed reality mech scene.", "tags": ["Lighting", "Shader", "Mixed reality"]},
-        {"f": "clips/stone-dial.mp4", "t": "Stone Dial Mechanism", "d": "Glowing glyphs lift off a stone dial as it breaks and rotates.", "tags": ["Text FX", "Rigid body"]},
-        {"f": "clips/ar-haunted-house.mp4", "t": "Haunted House Build-Up", "d": "Two printed cards merge into one haunted house on a tablet, with sparkle trails.", "tags": ["Build-up FX", "Baked lighting"]},
         {"f": "clips/monster-tendrils.mp4", "t": "Tendril Monster", "d": "Creature tendrils burst through a doorway.", "tags": ["Creature FX", "Animation"]},
-        {"f": "clips/ar-baseball.mp4", "t": "Baseball Screen Break", "d": "A baseball smashes through the tablet screen with glass shards and glitch.", "tags": ["Rigid body", "Glitch"]},
         {"f": "clips/fur-talisman.mp4", "t": "Furry Paw &amp; Burning Talisman", "d": "A furred paw catches a talisman that ignites, with debris and cloth simulation.", "tags": ["Fur", "Fire", "Rigid body"]},
-        {"f": "clips/ribbon-bride.mp4", "t": "Ribbon &amp; Cloth Reveal", "d": "Ribbons burst from a shrine with cloth simulation and gathering particles.", "tags": ["Ribbon", "Cloth", "Particles"]},
-        {"f": "clips/ar-card-battle.mp4", "t": "AR Card Battle", "d": "Trading cards spawn creatures that fight on the table.", "tags": ["UI animation", "VFX"]},
         {"f": "clips/rooftop-duel.mp4", "t": "Rooftop Duel", "d": "Sparks, blade trails and breaking tiles in a rooftop fight.", "tags": ["Cloth", "Rigid body", "Trails"]},
-        {"f": "clips/ar-rocket.mp4", "t": "Rocket Assembly &amp; Launch", "d": "A rocket assembles, launches and separates its stages in the room.", "tags": ["3D UI", "Animation"]},
         {"f": "clips/cable-cockpit.mp4", "t": "Hatch &amp; Cable Simulation", "d": "A ceiling hatch opens with simulated hanging cables.", "tags": ["Cables", "Lighting"]},
-        {"f": "clips/chain-sim.mp4", "t": "Chain Simulation", "d": "Chains strain and break around a glowing core.", "tags": ["Chains", "Rigid body"]},
         {"f": "clips/mr-headset-film.mp4", "t": "Mixed Reality Headset Film", "d": "Miniature rooftops and sky lanterns appear around two headset wearers.", "tags": ["Animation", "VFX"]}
       ]'></div>
     </section>
