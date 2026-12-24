@@ -65,7 +65,7 @@
 
   /* ---- sections ---- */
   main{padding-top:40px}
-  main section + section{margin-top:56px}
+  main section:not([hidden]) ~ section{margin-top:56px}
   h2{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
   main h2{margin-bottom:16px}
   h2 small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px;white-space:nowrap}
@@ -143,25 +143,17 @@
 
 <nav class="tabs">
   <div class="wrap" role="tablist" aria-label="Portfolio">
-    <button role="tab" id="tab-game" data-tab="game" aria-controls="panel-game" aria-selected="true">Game VFX &amp; Tech Art</button>
+    <button role="tab" id="tab-game" data-tab="game" aria-controls="panel-game" aria-selected="true">Technical Art</button>
     <button role="tab" id="tab-visual" data-tab="visual" aria-controls="panel-visual" aria-selected="false" tabindex="-1">Unreal &amp; Television</button>
   </div>
 </nav>
 
 <main id="panel-game" role="tabpanel" aria-labelledby="tab-game">
   <div class="wrap">
+    <!-- Hidden while empty: add clips here and the section shows up. -->
     <section id="game-vfx">
       <h2>Game VFX</h2>
-      <div class="grid" data-videos='[
-        {"f": "仿-鈴芽之旅的蚯蚓1.mp4", "t": "“Suzume” Worm: Effect Study", "d": "Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.", "tags": ["Effect study", "Trails"]},
-        {"f": "視覺極速感的鏡頭效果.mp4", "t": "High-Speed Camera FX", "d": "Screen-space speed effect: radial distortion and streaking driven by camera velocity.", "tags": ["Screen-space", "Camera FX"]},
-        {"f": "模型體積霧.mp4", "t": "Per-Object Volumetric Fog", "d": "Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.", "tags": ["Raymarching", "Depth blend"]},
-        {"f": "卡通渲染-水3.mp4", "t": "Stylized Water III", "d": "Latest iteration: depth-based color, refraction, foam and specular response.", "tags": ["Water", "Refraction", "Foam"]},
-        {"f": "卡通渲染材質-透明琉璃2.mp4", "t": "Glass &amp; Crystal Refraction", "d": "Stylized transparent glaze: refraction, internal color and rim response.", "tags": ["Refraction", "Transparency"]},
-        {"f": "發光內部 SSS Shader.mp4", "t": "Emissive-Interior SSS", "d": "Materials that glow from within, combining SSS with interior emission.", "tags": ["SSS", "Emission"]},
-        {"f": "場景用假體積霧.mp4", "t": "Fast “Fake” Volumetric Fog", "d": "A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.", "tags": ["Performance", "Scene fog"]},
-        {"f": "卡通渲染-水.mp4", "t": "Stylized Water I", "d": "Earlier iteration of the same system — included to show progression.", "tags": ["Water", "Iteration"]}
-      ]'></div>
+      <div class="grid" data-videos='[]'></div>
     </section>
 
     <section id="technical-art">
@@ -169,19 +161,24 @@
       <div class="grid" data-videos='[
         {"f": "物理模擬-彈簧延伸應用物體.mp4", "t": "Spring Physics System", "d": "Custom spring simulation extended into reusable secondary-motion components.", "tags": ["Simulation", "Secondary motion"]},
         {"f": "雲-SDF互動.mp4", "t": "SDF-Driven Interactive Clouds", "d": "Cloud volumes defined by signed distance fields, deforming in response to objects moving through them.", "tags": ["SDF", "Gameplay interaction"]},
+        {"f": "仿-鈴芽之旅的蚯蚓1.mp4", "t": "“Suzume” Worm: Effect Study", "d": "Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.", "tags": ["Effect study", "Trails"]},
+        {"f": "視覺極速感的鏡頭效果.mp4", "t": "High-Speed Camera FX", "d": "Screen-space speed effect: radial distortion and streaking driven by camera velocity.", "tags": ["Screen-space", "Camera FX"]},
+        {"f": "模型體積霧.mp4", "t": "Per-Object Volumetric Fog", "d": "Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.", "tags": ["Raymarching", "Depth blend"]},
+        {"f": "卡通渲染-水3.mp4", "t": "Stylized Water III", "d": "Latest iteration: depth-based color, refraction, foam and specular response.", "tags": ["Water", "Refraction", "Foam"]},
+        {"f": "卡通渲染材質-透明琉璃2.mp4", "t": "Glass &amp; Crystal Refraction", "d": "Stylized transparent glaze: refraction, internal color and rim response.", "tags": ["Refraction", "Transparency"]},
+        {"f": "發光內部 SSS Shader.mp4", "t": "Emissive-Interior SSS", "d": "Materials that glow from within, combining SSS with interior emission.", "tags": ["SSS", "Emission"]},
+        {"f": "場景用假體積霧.mp4", "t": "Fast “Fake” Volumetric Fog", "d": "A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.", "tags": ["Performance", "Scene fog"]},
+        {"f": "卡通渲染-水.mp4", "t": "Stylized Water I", "d": "Earlier iteration of the same system — included to show progression.", "tags": ["Water", "Iteration"]},
         {"f": "卡通渲染-小草.mp4", "t": "Grass Shader", "d": "Stylized grass with wind animation and ground blending.", "tags": ["Grass", "Wind"]},
-        {"f": "URP-鏡子-3.mp4", "t": "Planar Mirror", "d": "True planar reflection via a custom render pass.", "tags": ["Custom pass", "Reflection"]},
         {"f": "卡通渲染-樹叢.mp4", "t": "Stylized Tree &amp; Bush Canopy", "d": "Custom foliage normals and lighting for clean, readable stylized canopies.", "tags": ["Foliage", "Custom normals"]},
         {"f": "材質SSS(修正效果至360度無死角).mp4", "t": "View-Independent SSS", "d": "Subsurface scattering corrected to hold up from any viewing angle — no dead zones.", "tags": ["SSS", "Lighting model"]},
         {"f": "畫面後處理-SAI覆蓋圖層Shader實現.mp4", "t": "Painterly Overlay Post-Process", "d": "Full-screen post effect reproducing SAI-style overlay layer blending as a shader.", "tags": ["Post-processing", "Blend modes"]},
-        {"f": "基於網格的全景圖平滑插值工具.mp4", "t": "Mesh-Based Panorama Interpolation Tool", "d": "Custom editor tooling: smooth interpolation between panorama captures over a mesh grid.", "tags": ["Tooling", "Editor"]},
         {"f": "插畫夢幻系Shader渲染.mp4", "t": "Illustration / Dreamlike Scene Shading", "d": "Painterly scene rendering aimed at an illustration look.", "tags": ["NPR", "Art direction"]},
         {"f": "卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4", "t": "Character Toon Rendering: “Made in Abyss” Study", "d": "Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.", "tags": ["Character", "Cel shading"]},
         {"f": "卡通渲染模型場景 - [Readygo]Video 2021-04-04 18-06-54.mp4", "t": "Character in Toon Scene", "d": "Character and environment sharing one consistent toon lighting language.", "tags": ["Character", "Scene integration"]},
         {"f": "卡通賽璐璐場景模板測試2.mp4", "t": "Celluloid Scene Template", "d": "Reusable cel-shaded scene template: consistent lighting language across props and environment.", "tags": ["Cel shading", "Scene template"]},
         {"f": "卡通渲染場景Shader2.mp4", "t": "Toon Scene Shader", "d": "Full-scene toon shading with unified outline and shadow treatment.", "tags": ["Toon", "Outlines"]},
         {"f": "卡通賽璐璐渲染-普魯石.mp4", "t": "Celluloid Render: Mineral Study", "d": "Celluloid-style material study on a complex organic prop.", "tags": ["Cel shading", "Material study"]},
-        {"f": "簡易造景.mp4", "t": "Environment Composition Study", "d": "Quick scene-building pass showing how the shader kit assembles into a scene.", "tags": ["Scene build"]},
         {"f": "造型物設計.mp4", "t": "Prop &amp; Shape Design", "d": "Shape-language design pass for stylized set pieces.", "tags": ["Design", "Props"]}
       ]'></div>
     </section>
@@ -251,6 +248,7 @@
   // Build video cards from data-videos JSON so filenames stay in one place.
   document.querySelectorAll('.grid[data-videos]').forEach(grid => {
     const items = JSON.parse(grid.dataset.videos);
+    grid.closest('section').hidden = !items.length;
     items.forEach(v => {
       const card = document.createElement('div');
       card.className = 'card';
