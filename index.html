@@ -88,10 +88,19 @@
   .card h3{font-size:13.5px;font-weight:600;line-height:1.35}
 
   .card{cursor:zoom-in;position:relative}
-  .card .badge{
-    position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:999px;
-    background:rgba(11,14,20,.82);color:var(--text);font-size:12px;font-weight:600;
-  }
+
+  /* A set: two columns wide, cover clip beside a mosaic of the rest. */
+  .grid{grid-auto-flow:dense}
+  .card.set{grid-column:span 2;border-color:#34415e;background:#1a2133}
+  .card.set:hover{border-color:var(--accent)}
+  .set .media{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--bg)}
+  .set .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:2px;min-height:0;position:relative}
+  .set .mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.72;transition:opacity .15s ease}
+  .set .mosaic span{position:relative;overflow:hidden;background:#000}
+  .set .mosaic span:last-child:nth-child(odd){grid-column:span 2}
+  .set .mosaic span:hover img{opacity:1}
+  .set .body{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .set .body em{flex:none;font-style:normal;font-size:12.5px;font-weight:600;color:var(--accent)}
   .card:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 
   /* ---- lightbox ---- */
@@ -172,12 +181,6 @@
     <section id="technical-art">
       <h2>Technical Art <small>Interactive Simulation</small></h2>
       <div class="grid" data-videos='[
-        {"f": "物理模擬-彈簧延伸應用物體.mp4", "t": "Spring Physics System", "d": "Custom spring simulation extended into reusable secondary-motion components.", "tags": ["Simulation", "Secondary motion"]},
-        {"f": "雲-SDF互動.mp4", "t": "SDF-Driven Interactive Clouds", "d": "Cloud volumes defined by signed distance fields, deforming in response to objects moving through them.", "tags": ["SDF", "Gameplay interaction"]},
-        {"f": "仿-鈴芽之旅的蚯蚓1.mp4", "t": "“Suzume” Worm: Effect Study", "d": "Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.", "tags": ["Effect study", "Trails"]},
-        {"f": "視覺極速感的鏡頭效果.mp4", "t": "High-Speed Camera FX", "d": "Screen-space speed effect: radial distortion and streaking driven by camera velocity.", "tags": ["Screen-space", "Camera FX"]},
-        {"f": "模型體積霧.mp4", "t": "Per-Object Volumetric Fog", "d": "Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.", "tags": ["Raymarching", "Depth blend"]},
-        {"f": "卡通渲染-水3.mp4", "t": "Stylized Water III", "d": "Latest iteration: depth-based color, refraction, foam and specular response.", "tags": ["Water", "Refraction", "Foam"]},
         {"t": "Material &amp; Shader Studies", "set": [
           {"f": "卡通渲染材質-透明琉璃2.mp4", "t": "Glass &amp; Crystal Refraction", "d": "Stylized transparent glaze: refraction, internal color and rim response.", "tags": ["Refraction", "Transparency"]},
           {"f": "發光內部 SSS Shader.mp4", "t": "Emissive-Interior SSS", "d": "Materials that glow from within, combining SSS with interior emission.", "tags": ["SSS", "Emission"]},
@@ -185,15 +188,25 @@
           {"f": "插畫夢幻系Shader渲染.mp4", "t": "Illustration / Dreamlike Scene Shading", "d": "Painterly scene rendering aimed at an illustration look.", "tags": ["NPR", "Art direction"]},
           {"f": "卡通賽璐璐渲染-普魯石.mp4", "t": "Celluloid Render: Mineral Study", "d": "Celluloid-style material study on a complex organic prop.", "tags": ["Cel shading", "Material study"]}
         ]},
+        {"t": "Toon &amp; Cel Shading", "set": [
+          {"f": "卡通賽璐璐場景模板測試2.mp4", "t": "Celluloid Scene Template", "d": "Reusable cel-shaded scene template: consistent lighting language across props and environment.", "tags": ["Cel shading", "Scene template"]},
+          {"f": "卡通渲染場景Shader2.mp4", "t": "Toon Scene Shader", "d": "Full-scene toon shading with unified outline and shadow treatment.", "tags": ["Toon", "Outlines"]},
+          {"f": "卡通渲染模型場景 - [Readygo]Video 2021-04-04 18-06-54.mp4", "t": "Character in Toon Scene", "d": "Character and environment sharing one consistent toon lighting language.", "tags": ["Character", "Scene integration"]},
+          {"f": "卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4", "t": "Character Toon Rendering: “Made in Abyss” Study", "d": "Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.", "tags": ["Character", "Cel shading"]}
+        ]},
+        {"t": "Stylized Water", "set": [
+          {"f": "卡通渲染-水3.mp4", "t": "Stylized Water III", "d": "Latest iteration: depth-based color, refraction, foam and specular response.", "tags": ["Water", "Refraction", "Foam"]},
+          {"f": "卡通渲染-水.mp4", "t": "Stylized Water I", "d": "Earlier iteration of the same system — included to show progression.", "tags": ["Water", "Iteration"]}
+        ]},
+        {"f": "物理模擬-彈簧延伸應用物體.mp4", "t": "Spring Physics System", "d": "Custom spring simulation extended into reusable secondary-motion components.", "tags": ["Simulation", "Secondary motion"]},
+        {"f": "雲-SDF互動.mp4", "t": "SDF-Driven Interactive Clouds", "d": "Cloud volumes defined by signed distance fields, deforming in response to objects moving through them.", "tags": ["SDF", "Gameplay interaction"]},
+        {"f": "仿-鈴芽之旅的蚯蚓1.mp4", "t": "“Suzume” Worm: Effect Study", "d": "Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.", "tags": ["Effect study", "Trails"]},
+        {"f": "視覺極速感的鏡頭效果.mp4", "t": "High-Speed Camera FX", "d": "Screen-space speed effect: radial distortion and streaking driven by camera velocity.", "tags": ["Screen-space", "Camera FX"]},
+        {"f": "模型體積霧.mp4", "t": "Per-Object Volumetric Fog", "d": "Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.", "tags": ["Raymarching", "Depth blend"]},
         {"f": "場景用假體積霧.mp4", "t": "Fast “Fake” Volumetric Fog", "d": "A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.", "tags": ["Performance", "Scene fog"]},
-        {"f": "卡通渲染-水.mp4", "t": "Stylized Water I", "d": "Earlier iteration of the same system — included to show progression.", "tags": ["Water", "Iteration"]},
         {"f": "卡通渲染-小草.mp4", "t": "Grass Shader", "d": "Stylized grass with wind animation and ground blending.", "tags": ["Grass", "Wind"]},
         {"f": "卡通渲染-樹叢.mp4", "t": "Stylized Tree &amp; Bush Canopy", "d": "Custom foliage normals and lighting for clean, readable stylized canopies.", "tags": ["Foliage", "Custom normals"]},
         {"f": "畫面後處理-SAI覆蓋圖層Shader實現.mp4", "t": "Painterly Overlay Post-Process", "d": "Full-screen post effect reproducing SAI-style overlay layer blending as a shader.", "tags": ["Post-processing", "Blend modes"]},
-        {"f": "卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4", "t": "Character Toon Rendering: “Made in Abyss” Study", "d": "Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.", "tags": ["Character", "Cel shading"]},
-        {"f": "卡通渲染模型場景 - [Readygo]Video 2021-04-04 18-06-54.mp4", "t": "Character in Toon Scene", "d": "Character and environment sharing one consistent toon lighting language.", "tags": ["Character", "Scene integration"]},
-        {"f": "卡通賽璐璐場景模板測試2.mp4", "t": "Celluloid Scene Template", "d": "Reusable cel-shaded scene template: consistent lighting language across props and environment.", "tags": ["Cel shading", "Scene template"]},
-        {"f": "卡通渲染場景Shader2.mp4", "t": "Toon Scene Shader", "d": "Full-scene toon shading with unified outline and shadow treatment.", "tags": ["Toon", "Outlines"]},
         {"f": "造型物設計.mp4", "t": "Prop &amp; Shape Design", "d": "Shape-language design pass for stylized set pieces.", "tags": ["Design", "Props"]}
       ]'></div>
     </section>
@@ -268,15 +281,19 @@
     items.forEach(item => {
       // A card is one clip, or a "set" whose first clip is the cover.
       const v = item.set ? item.set[0] : item;
+      const poster = c => 'posters/' + encodeURIComponent(c.f.split('/').pop().replace(/\.mp4$/, '.jpg'));
+      const video = '<video muted loop playsinline preload="none"' + (v.fit === 'contain' ? ' class="contain"' : '') +
+        ' poster="' + poster(v) + '" aria-label="' + v.d.replace(/"/g, '&quot;') +
+        '" src="previews/' + encodeURIComponent(v.f.split('/').pop()) + '"></video>';
       const card = document.createElement('div');
-      card.className = 'card';
+      card.className = item.set ? 'card set' : 'card';
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
-      card.innerHTML =
-        '<video muted loop playsinline preload="none"' + (v.fit === 'contain' ? ' class="contain"' : '') +
-        ' poster="posters/' + encodeURIComponent(v.f.split('/').pop().replace(/\.mp4$/, '.jpg')) + '" aria-label="' + v.d.replace(/"/g, '&quot;') + '" src="previews/' + encodeURIComponent(v.f.split('/').pop()) + '"></video>' +
-        (item.set ? '<span class="badge">' + item.set.length + ' clips</span>' : '') +
-        '<div class="body"><h3>' + item.t + '</h3></div>';
+      card.innerHTML = item.set
+        ? '<div class="media">' + video + '<div class="mosaic">' +
+          item.set.slice(1).map((c, i) => '<span data-clip="' + (i + 1) + '" title="' + c.t + '"><img loading="lazy" alt="" src="' + poster(c) + '"></span>').join('') +
+          '</div></div><div class="body"><h3>' + item.t + '</h3><em>' + item.set.length + ' clips</em></div>'
+        : video + '<div class="body"><h3>' + item.t + '</h3></div>';
       card.item = item;
       grid.appendChild(card);
     });
@@ -344,7 +361,7 @@
     activate(i);
     track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
   }
-  function openCard(card) {
+  function openCard(card, clip = 0) {
     opener = card;
     const singles = [...card.closest('section').querySelectorAll('.card')].map(c => c.item).filter(i => !i.set);
     clips = card.item.set || singles;
@@ -358,7 +375,7 @@
     cardVideos.forEach(v => v.pause());
     document.body.classList.add('locked');
     lightbox.showModal();
-    goTo(card.item.set ? 0 : singles.indexOf(card.item));
+    goTo(card.item.set ? clip : singles.indexOf(card.item));
   }
   function step(n) {
     const next = (at + n + clips.length) % clips.length;
@@ -375,7 +392,10 @@
   });
   window.addEventListener('resize', () => { if (lightbox.open) goTo(at); });
   document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('click', () => openCard(card));
+    card.addEventListener('click', e => {
+      const tile = e.target.closest('[data-clip]');
+      openCard(card, tile ? +tile.dataset.clip : 0);
+    });
     card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(card); }
     });
@@ -392,6 +412,7 @@
     step(e.key === 'ArrowRight' ? 1 : -1);
   }, true);
   lightbox.addEventListener('close', () => {
+    if (lightbox.open) return;   // reopened before this event fired
     [...track.children].forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
     track.replaceChildren();
     document.body.classList.remove('locked');
