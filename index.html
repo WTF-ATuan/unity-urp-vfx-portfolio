@@ -26,7 +26,7 @@
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1600px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
   /* ---- hero ---- */
   header{
@@ -52,15 +52,25 @@
     color:#0b0e14;
   }
 
-  /* ---- two panels ---- */
-  .panels{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;padding-top:32px}
-  .panel{min-width:0;border:1px solid var(--border);border-radius:18px;background:var(--bg2);padding:28px}
-  .panel section + section{margin-top:44px}
+  /* ---- tabs ---- */
+  .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border)}
+  .tabs .wrap{display:flex;gap:28px}
+  .tabs button{
+    background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;
+    font-family:inherit;font-weight:600;font-size:16px;line-height:1;color:var(--muted);padding:18px 2px 16px;
+  }
+  .tabs button:hover{color:var(--text)}
+  .tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+  .tabs button:focus-visible{outline:2px solid var(--accent2);outline-offset:-4px}
+
+  /* ---- sections ---- */
+  main{padding-top:40px}
+  main section + section{margin-top:56px}
   h2{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
-  .panel h2{margin-bottom:16px}
+  main h2{margin-bottom:16px}
   h2 small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px;white-space:nowrap}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
   .card{
     background:var(--card);
     border:1px solid var(--border);
@@ -108,14 +118,12 @@
   footer p{color:var(--muted);max-width:560px;margin:0 auto 24px}
   .note{font-size:12px;color:#5a6375;margin-top:28px}
 
-  @media (max-width:1000px){
-    .panels{grid-template-columns:1fr}
-  }
   @media (max-width:640px){
     header{padding:40px 0 32px}
     .grid{grid-template-columns:1fr 1fr;gap:10px}
-    .panel{padding:18px 14px}
-    .panels{padding-left:12px;padding-right:12px}
+    .tabs .wrap{gap:20px}
+    .tabs button{font-size:14.5px}
+    main{padding-top:28px}
   }
 </style>
 </head>
@@ -133,8 +141,15 @@
   </div>
 </header>
 
-<main class="wrap panels">
-  <div class="panel">
+<nav class="tabs">
+  <div class="wrap" role="tablist" aria-label="Portfolio">
+    <button role="tab" id="tab-game" data-tab="game" aria-controls="panel-game" aria-selected="true">Game VFX &amp; Tech Art</button>
+    <button role="tab" id="tab-visual" data-tab="visual" aria-controls="panel-visual" aria-selected="false" tabindex="-1">Unreal &amp; Television</button>
+  </div>
+</nav>
+
+<main id="panel-game" role="tabpanel" aria-labelledby="tab-game">
+  <div class="wrap">
     <section id="game-vfx">
       <h2>Game VFX</h2>
       <div class="grid" data-videos='[
@@ -171,8 +186,10 @@
       ]'></div>
     </section>
   </div>
+</main>
 
-  <div class="panel">
+<main id="panel-visual" role="tabpanel" aria-labelledby="tab-visual" hidden>
+  <div class="wrap">
     <section id="unreal-visual">
       <h2>Unreal Visual</h2>
       <div class="grid" data-videos='[
@@ -246,6 +263,35 @@
       grid.appendChild(card);
     });
   });
+
+  // Tabs: the hash keeps each one linkable (#game, #visual).
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function showTab(name) {
+    tabs.forEach(t => {
+      const on = t.dataset.tab === name;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById('panel-' + t.dataset.tab).hidden = !on;
+    });
+  }
+  function selectTab(tab) {
+    history.replaceState(null, '', '#' + tab.dataset.tab);
+    showTab(tab.dataset.tab);
+    const nav = document.querySelector('.tabs');
+    const top = nav.previousElementSibling.offsetHeight;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + 1) % tabs.length];
+      next.focus(); selectTab(next);
+    });
+  });
+  const fromHash = () => showTab(location.hash === '#visual' ? 'visual' : 'game');
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 
   const lightbox = document.querySelector('.lightbox');
 
