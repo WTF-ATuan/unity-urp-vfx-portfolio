@@ -26,7 +26,7 @@
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1600px;margin:0 auto;padding:0 24px}
 
   /* ---- hero ---- */
   header{
@@ -52,24 +52,15 @@
     color:#0b0e14;
   }
 
-  /* ---- tabs ---- */
-  .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border)}
-  .tabs .wrap{display:flex;gap:28px}
-  .tabs button{
-    background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;
-    font-family:inherit;font-weight:600;font-size:16px;line-height:1;color:var(--muted);padding:18px 2px 16px;
-  }
-  .tabs button:hover{color:var(--text)}
-  .tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
-  .tabs button:focus-visible{outline:2px solid var(--accent2);outline-offset:-4px}
+  /* ---- two panels ---- */
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;padding-top:32px}
+  .panel{min-width:0;border:1px solid var(--border);border-radius:18px;background:var(--bg2);padding:28px}
+  .panel section + section{margin-top:44px}
+  h2{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+  .panel h2{margin-bottom:16px}
+  h2 small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px;white-space:nowrap}
 
-  /* ---- sections ---- */
-  section{padding:44px 0 4px}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
-  h2{font-size:24px;font-weight:700;letter-spacing:-.01em}
-  .sec-tag{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
   .card{
     background:var(--card);
     border:1px solid var(--border);
@@ -83,14 +74,8 @@
     background:#000;cursor:pointer;
   }
   .card video.contain{object-fit:contain}
-  .card .body{padding:14px 16px 16px}
-  .card h3{font-size:15.5px;font-weight:650;margin-bottom:4px}
-  .card .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-  .card .tags span{
-    font-size:11px;color:var(--accent);
-    border:1px solid rgba(94,234,212,.25);
-    padding:2px 8px;border-radius:999px;
-  }
+  .card .body{padding:10px 12px 12px}
+  .card h3{font-size:13.5px;font-weight:600;line-height:1.35}
 
   .card{cursor:zoom-in}
   .card:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
@@ -123,9 +108,14 @@
   footer p{color:var(--muted);max-width:560px;margin:0 auto 24px}
   .note{font-size:12px;color:#5a6375;margin-top:28px}
 
+  @media (max-width:1000px){
+    .panels{grid-template-columns:1fr}
+  }
   @media (max-width:640px){
     header{padding:40px 0 32px}
-    .grid{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .panel{padding:18px 14px}
+    .panels{padding-left:12px;padding-right:12px}
   }
 </style>
 </head>
@@ -135,7 +125,7 @@
   <div class="wrap">
     <h1><span>VFX &amp; Technical Art</span></h1>
     <p class="lede first">We're a small team in Taiwan making real-time VFX, shaders and technical art for games, VR and mixed reality. Each of us has 10+ years of experience, and we've worked long-term with HTC and Nex.</p>
-    <p class="lede">We can take an effect from first look to final optimization: simulation, shaders, lighting, and getting it to run on mobile VR hardware. Our background also covers film, commercials and projection mapping.</p>
+    <p class="lede">We can take an effect from first look to final optimization: simulation, shaders, lighting and performance. Our background also covers film, commercials and projection mapping.</p>
     <p class="lede">Bring us in for a single effect, or as ongoing capacity alongside your team.</p>
     <div class="cta">
       <a class="btn" href="mailto:benson@508.dev">benson@508.dev</a>
@@ -143,160 +133,81 @@
   </div>
 </header>
 
-<nav class="tabs">
-  <div class="wrap" role="tablist" aria-label="Portfolio">
-    <button role="tab" id="tab-vfx" data-tab="vfx" aria-controls="panel-vfx" aria-selected="true">VFX</button>
-    <button role="tab" id="tab-tech-art" data-tab="tech-art" aria-controls="panel-tech-art" aria-selected="false" tabindex="-1">Technical Art</button>
+<main class="wrap panels">
+  <div class="panel">
+    <section id="game-vfx">
+      <h2>Game VFX</h2>
+      <div class="grid" data-videos='[
+        {"f": "仿-鈴芽之旅的蚯蚓1.mp4", "t": "“Suzume” Worm: Effect Study", "d": "Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.", "tags": ["Effect study", "Trails"]},
+        {"f": "視覺極速感的鏡頭效果.mp4", "t": "High-Speed Camera FX", "d": "Screen-space speed effect: radial distortion and streaking driven by camera velocity.", "tags": ["Screen-space", "Camera FX"]},
+        {"f": "模型體積霧.mp4", "t": "Per-Object Volumetric Fog", "d": "Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.", "tags": ["Raymarching", "Depth blend"]},
+        {"f": "卡通渲染-水3.mp4", "t": "Stylized Water III", "d": "Latest iteration: depth-based color, refraction, foam and specular response.", "tags": ["Water", "Refraction", "Foam"]},
+        {"f": "卡通渲染材質-透明琉璃2.mp4", "t": "Glass &amp; Crystal Refraction", "d": "Stylized transparent glaze: refraction, internal color and rim response.", "tags": ["Refraction", "Transparency"]},
+        {"f": "發光內部 SSS Shader.mp4", "t": "Emissive-Interior SSS", "d": "Materials that glow from within, combining SSS with interior emission.", "tags": ["SSS", "Emission"]},
+        {"f": "場景用假體積霧.mp4", "t": "Fast “Fake” Volumetric Fog", "d": "A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.", "tags": ["Performance", "Scene fog"]},
+        {"f": "卡通渲染-水.mp4", "t": "Stylized Water I", "d": "Earlier iteration of the same system — included to show progression.", "tags": ["Water", "Iteration"]}
+      ]'></div>
+    </section>
+
+    <section id="technical-art">
+      <h2>Technical Art <small>Interactive Simulation</small></h2>
+      <div class="grid" data-videos='[
+        {"f": "物理模擬-彈簧延伸應用物體.mp4", "t": "Spring Physics System", "d": "Custom spring simulation extended into reusable secondary-motion components.", "tags": ["Simulation", "Secondary motion"]},
+        {"f": "雲-SDF互動.mp4", "t": "SDF-Driven Interactive Clouds", "d": "Cloud volumes defined by signed distance fields, deforming in response to objects moving through them.", "tags": ["SDF", "Gameplay interaction"]},
+        {"f": "卡通渲染-小草.mp4", "t": "Grass Shader", "d": "Stylized grass with wind animation and ground blending.", "tags": ["Grass", "Wind"]},
+        {"f": "URP-鏡子-3.mp4", "t": "Planar Mirror", "d": "True planar reflection via a custom render pass.", "tags": ["Custom pass", "Reflection"]},
+        {"f": "卡通渲染-樹叢.mp4", "t": "Stylized Tree &amp; Bush Canopy", "d": "Custom foliage normals and lighting for clean, readable stylized canopies.", "tags": ["Foliage", "Custom normals"]},
+        {"f": "材質SSS(修正效果至360度無死角).mp4", "t": "View-Independent SSS", "d": "Subsurface scattering corrected to hold up from any viewing angle — no dead zones.", "tags": ["SSS", "Lighting model"]},
+        {"f": "畫面後處理-SAI覆蓋圖層Shader實現.mp4", "t": "Painterly Overlay Post-Process", "d": "Full-screen post effect reproducing SAI-style overlay layer blending as a shader.", "tags": ["Post-processing", "Blend modes"]},
+        {"f": "基於網格的全景圖平滑插值工具.mp4", "t": "Mesh-Based Panorama Interpolation Tool", "d": "Custom editor tooling: smooth interpolation between panorama captures over a mesh grid.", "tags": ["Tooling", "Editor"]},
+        {"f": "插畫夢幻系Shader渲染.mp4", "t": "Illustration / Dreamlike Scene Shading", "d": "Painterly scene rendering aimed at an illustration look.", "tags": ["NPR", "Art direction"]},
+        {"f": "卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4", "t": "Character Toon Rendering: “Made in Abyss” Study", "d": "Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.", "tags": ["Character", "Cel shading"]},
+        {"f": "卡通渲染模型場景 - [Readygo]Video 2021-04-04 18-06-54.mp4", "t": "Character in Toon Scene", "d": "Character and environment sharing one consistent toon lighting language.", "tags": ["Character", "Scene integration"]},
+        {"f": "卡通賽璐璐場景模板測試2.mp4", "t": "Celluloid Scene Template", "d": "Reusable cel-shaded scene template: consistent lighting language across props and environment.", "tags": ["Cel shading", "Scene template"]},
+        {"f": "卡通渲染場景Shader2.mp4", "t": "Toon Scene Shader", "d": "Full-scene toon shading with unified outline and shadow treatment.", "tags": ["Toon", "Outlines"]},
+        {"f": "卡通賽璐璐渲染-普魯石.mp4", "t": "Celluloid Render: Mineral Study", "d": "Celluloid-style material study on a complex organic prop.", "tags": ["Cel shading", "Material study"]},
+        {"f": "簡易造景.mp4", "t": "Environment Composition Study", "d": "Quick scene-building pass showing how the shader kit assembles into a scene.", "tags": ["Scene build"]},
+        {"f": "造型物設計.mp4", "t": "Prop &amp; Shape Design", "d": "Shape-language design pass for stylized set pieces.", "tags": ["Design", "Props"]}
+      ]'></div>
+    </section>
   </div>
-</nav>
 
-<main id="panel-vfx" role="tabpanel" aria-labelledby="tab-vfx">
+  <div class="panel">
+    <section id="unreal-visual">
+      <h2>Unreal Visual</h2>
+      <div class="grid" data-videos='[
+        {"f": "clips/flame-dissolve.mp4", "t": "Paper Effigy Flame &amp; Dissolve", "d": "Hand-triggered flame, aura and dissolve effects with cloth simulation in mixed reality.", "tags": ["Flame", "Dissolve", "Cloth"]},
+        {"f": "clips/mech-lighting.mp4", "t": "Mech Hangar", "d": "Lighting, shaders and render setup for a mixed reality mech scene.", "tags": ["Lighting", "Shader", "Mixed reality"]},
+        {"f": "clips/stone-dial.mp4", "t": "Stone Dial Mechanism", "d": "Glowing glyphs lift off a stone dial as it breaks and rotates.", "tags": ["Text FX", "Rigid body"]},
+        {"f": "clips/ar-haunted-house.mp4", "t": "Haunted House Build-Up", "d": "Two printed cards merge into one haunted house on a tablet, with sparkle trails.", "tags": ["Build-up FX", "Baked lighting"]},
+        {"f": "clips/monster-tendrils.mp4", "t": "Tendril Monster", "d": "Creature tendrils burst through a doorway.", "tags": ["Creature FX", "Animation"]},
+        {"f": "clips/ar-baseball.mp4", "t": "Baseball Screen Break", "d": "A baseball smashes through the tablet screen with glass shards and glitch.", "tags": ["Rigid body", "Glitch"]},
+        {"f": "clips/fur-talisman.mp4", "t": "Furry Paw &amp; Burning Talisman", "d": "A furred paw catches a talisman that ignites, with debris and cloth simulation.", "tags": ["Fur", "Fire", "Rigid body"]},
+        {"f": "clips/ribbon-bride.mp4", "t": "Ribbon &amp; Cloth Reveal", "d": "Ribbons burst from a shrine with cloth simulation and gathering particles.", "tags": ["Ribbon", "Cloth", "Particles"]},
+        {"f": "clips/ar-card-battle.mp4", "t": "AR Card Battle", "d": "Trading cards spawn creatures that fight on the table.", "tags": ["UI animation", "VFX"]},
+        {"f": "clips/rooftop-duel.mp4", "t": "Rooftop Duel", "d": "Sparks, blade trails and breaking tiles in a rooftop fight.", "tags": ["Cloth", "Rigid body", "Trails"]},
+        {"f": "clips/ar-rocket.mp4", "t": "Rocket Assembly &amp; Launch", "d": "A rocket assembles, launches and separates its stages in the room.", "tags": ["3D UI", "Animation"]},
+        {"f": "clips/cable-cockpit.mp4", "t": "Hatch &amp; Cable Simulation", "d": "A ceiling hatch opens with simulated hanging cables.", "tags": ["Cables", "Lighting"]},
+        {"f": "clips/chain-sim.mp4", "t": "Chain Simulation", "d": "Chains strain and break around a glowing core.", "tags": ["Chains", "Rigid body"]},
+        {"f": "clips/mr-headset-film.mp4", "t": "Mixed Reality Headset Film", "d": "Miniature rooftops and sky lanterns appear around two headset wearers.", "tags": ["Animation", "VFX"]}
+      ]'></div>
+    </section>
 
-<section id="mixed-reality">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">01</span><h2>Mixed Reality FX</h2></div>
-    <div class="grid" data-videos='[
-      {"f": "clips/flame-dissolve.mp4", "t": "Paper Effigy Flame &amp; Dissolve", "d": "Hand-triggered flame, aura and dissolve effects with cloth simulation in mixed reality.", "tags": ["Flame", "Dissolve", "Cloth"]},
-      {"f": "clips/stone-dial.mp4", "t": "Stone Dial Mechanism", "d": "Glowing glyphs lift off a stone dial as it breaks and rotates.", "tags": ["Text FX", "Rigid body"]},
-      {"f": "clips/monster-tendrils.mp4", "t": "Tendril Monster", "d": "Creature tendrils burst through a doorway.", "tags": ["Creature FX", "Animation"]},
-      {"f": "clips/fur-talisman.mp4", "t": "Furry Paw &amp; Burning Talisman", "d": "A furred paw catches a talisman that ignites, with debris and cloth simulation.", "tags": ["Fur", "Fire", "Rigid body"]},
-      {"f": "clips/ribbon-bride.mp4", "t": "Ribbon &amp; Cloth Reveal", "d": "Ribbons burst from a shrine with cloth simulation and gathering particles.", "tags": ["Ribbon", "Cloth", "Particles"]},
-      {"f": "clips/rooftop-duel.mp4", "t": "Rooftop Duel", "d": "Sparks, blade trails and breaking tiles in a rooftop fight.", "tags": ["Cloth", "Rigid body", "Trails"]},
-      {"f": "clips/chain-sim.mp4", "t": "Chain Simulation", "d": "Chains strain and break around a glowing core.", "tags": ["Chains", "Rigid body"]},
-      {"f": "clips/cable-cockpit.mp4", "t": "Hatch &amp; Cable Simulation", "d": "A ceiling hatch opens with simulated hanging cables.", "tags": ["Cables", "Lighting"]},
-      {"f": "clips/mr-headset-film.mp4", "t": "Mixed Reality Headset Film", "d": "Miniature rooftops and sky lanterns appear around two headset wearers.", "tags": ["Animation", "VFX"]}
-    ]'></div>
+    <section id="television">
+      <h2>Television Visual Production</h2>
+      <div class="grid" data-videos='[
+        {"f": "clips/fireworks-city.mp4", "t": "Night City Fireworks", "d": "Fireworks over a modelled night city.", "tags": ["Fireworks", "Lighting", "Compositing"]},
+        {"f": "clips/flame-aura.mp4", "t": "Aura &amp; Flame Creature", "d": "Energy aura on a bow, then a flaming winged creature.", "tags": ["Aura", "Flame"]},
+        {"f": "clips/snow-lightning.mp4", "t": "Snow, Aura &amp; Lightning", "d": "Snow, fog, aura particles and lightning around a sword-wielding character.", "tags": ["Particles", "Lightning", "Fog"]},
+        {"f": "clips/cloth-hero.mp4", "t": "Character Cloth Simulation", "d": "Cloth simulation on an animated hero in fast action.", "tags": ["Cloth"]},
+        {"f": "clips/river-village.mp4", "t": "River Village", "d": "Procedurally modelled riverside village with crowd and river simulation.", "tags": ["River", "Crowd", "Procedural"]},
+        {"f": "clips/smoke-shatter.mp4", "t": "Smoke, Debris &amp; Shatter", "d": "Chess pieces rise in smoke and armour shatters into debris.", "tags": ["Smoke", "Debris", "Rigid body"]},
+        {"f": "clips/krill-breakdown.mp4", "t": "Krill Swarm Breakdown", "d": "Breakdown of krill flocking, jellyfish and a narwhal for a stereo underwater film.", "tags": ["Flocking", "Creature FX", "Stereo"], "fit": "contain"},
+        {"f": "clips/projection-mapping.mp4", "t": "Architectural Projection Mapping", "d": "Procedural animation mapped onto a building facade, with the geometry inset.", "tags": ["Projection", "Procedural"], "fit": "contain"},
+        {"f": "clips/product-droplet.mp4", "t": "Product Droplet FX", "d": "Skincare droplets with orbiting trails.", "tags": ["Droplets", "Product"]}
+      ]'></div>
+    </section>
   </div>
-</section>
-
-<section id="film">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">02</span><h2>Film, Commercial & Immersive</h2></div>
-    <div class="grid" data-videos='[
-      {"f": "clips/fireworks-city.mp4", "t": "Night City Fireworks", "d": "Fireworks over a modelled night city.", "tags": ["Fireworks", "Lighting", "Compositing"]},
-      {"f": "clips/flame-aura.mp4", "t": "Aura &amp; Flame Creature", "d": "Energy aura on a bow, then a flaming winged creature.", "tags": ["Aura", "Flame"]},
-      {"f": "clips/smoke-shatter.mp4", "t": "Smoke, Debris &amp; Shatter", "d": "Chess pieces rise in smoke and armour shatters into debris.", "tags": ["Smoke", "Debris", "Rigid body"]},
-      {"f": "clips/snow-lightning.mp4", "t": "Snow, Aura &amp; Lightning", "d": "Snow, fog, aura particles and lightning around a sword-wielding character.", "tags": ["Particles", "Lightning", "Fog"]},
-      {"f": "clips/cloth-hero.mp4", "t": "Character Cloth Simulation", "d": "Cloth simulation on an animated hero in fast action.", "tags": ["Cloth"]},
-      {"f": "clips/river-village.mp4", "t": "River Village", "d": "Procedurally modelled riverside village with crowd and river simulation.", "tags": ["River", "Crowd", "Procedural"]},
-      {"f": "clips/krill-breakdown.mp4", "t": "Krill Swarm Breakdown", "d": "Breakdown of krill flocking, jellyfish and a narwhal for a stereo underwater film.", "tags": ["Flocking", "Creature FX", "Stereo"], "fit": "contain"},
-      {"f": "clips/projection-mapping.mp4", "t": "Architectural Projection Mapping", "d": "Procedural animation mapped onto a building facade, with the geometry inset.", "tags": ["Projection", "Procedural"], "fit": "contain"},
-      {"f": "clips/product-droplet.mp4", "t": "Product Droplet FX", "d": "Skincare droplets with orbiting trails.", "tags": ["Droplets", "Product"]}
-    ]'></div>
-  </div>
-</section>
-
-<section id="ar">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">03</span><h2>AR Experiences</h2></div>
-    <div class="grid" data-videos='[
-      {"f": "clips/ar-haunted-house.mp4", "t": "Haunted House Build-Up", "d": "Two printed cards merge into one haunted house on a tablet, with sparkle trails.", "tags": ["Build-up FX", "Baked lighting"]},
-      {"f": "clips/ar-baseball.mp4", "t": "Baseball Screen Break", "d": "A baseball smashes through the tablet screen with glass shards and glitch.", "tags": ["Rigid body", "Glitch"]},
-      {"f": "clips/ar-card-battle.mp4", "t": "AR Card Battle", "d": "Trading cards spawn creatures that fight on the table.", "tags": ["UI animation", "VFX"]},
-      {"f": "clips/ar-rocket.mp4", "t": "Rocket Assembly &amp; Launch", "d": "A rocket assembles, launches and separates its stages in the room.", "tags": ["3D UI", "Animation"]}
-    ]'></div>
-  </div>
-</section>
-
-<section id="simulation">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">04</span><h2>Simulation &amp; Effect Studies</h2></div>
-    <div class="grid" data-videos='[
-      {"f":"物理模擬-彈簧延伸應用物體.mp4","t":"Spring Physics System","d":"Custom spring simulation extended into reusable secondary-motion components.","tags":["Simulation","Secondary motion"]},
-      {"f":"仿-鈴芽之旅的蚯蚓1.mp4","t":"“Suzume” Worm: Effect Study","d":"Recreation study of the film’s worm effect: flowing volumetric strands with emissive cores.","tags":["Effect study","Trails"]}
-    ]'></div>
-  </div>
-</section>
-
-</main>
-
-<main id="panel-tech-art" role="tabpanel" aria-labelledby="tab-tech-art" hidden>
-
-<section id="lighting">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">01</span><h2>Real-Time Lighting &amp; Shading</h2></div>
-    <div class="grid" data-videos='[
-      {"f": "clips/mech-lighting.mp4", "t": "Mech Hangar", "d": "Lighting, shaders and render setup for a mixed reality mech scene.", "tags": ["Lighting", "Shader", "Mixed reality"]}
-    ]'></div>
-  </div>
-</section>
-
-<section id="volumetrics">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">02</span><h2>Volumetrics &amp; Atmospherics</h2></div>
-    <div class="grid" data-videos='[
-      {"f":"場景用假體積霧.mp4","t":"Fast “Fake” Volumetric Fog","d":"A cheap scene-scale fog that reads as volumetric at a fraction of the cost — built for real production budgets.","tags":["Performance","Scene fog"]},
-      {"f":"雲-SDF互動.mp4","t":"SDF-Driven Interactive Clouds","d":"Cloud volumes defined by signed distance fields, deforming in response to objects moving through them.","tags":["SDF","Gameplay interaction"]},
-      {"f":"晝夜變換-Mobile-AllInOneVR.mp4","t":"Day/Night Cycle (Mobile VR)","d":"Full sky and lighting transition running inside a mobile VR frame budget.","tags":["Atmosphere","Mobile VR"]},
-      {"f":"模型體積霧.mp4","t":"Per-Object Volumetric Fog","d":"Volumetric fog fitted to arbitrary mesh volumes, blending correctly with scene depth.","tags":["Raymarching","Depth blend"]}
-    ]'></div>
-  </div>
-</section>
-
-<section id="foliage">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">03</span><h2>Foliage &amp; Environment</h2></div>
-    <div class="grid" data-videos='[
-      {"f":"卡通渲染-樹叢.mp4","t":"Stylized Tree &amp; Bush Canopy","d":"Custom foliage normals and lighting for clean, readable stylized canopies.","tags":["Foliage","Custom normals"]},
-      {"f":"卡通渲染-小草.mp4","t":"Grass Shader","d":"Stylized grass with wind animation and ground blending.","tags":["Grass","Wind"]},
-      {"f":"大自然環境預覽-Mobile-AllInOneVR.mp4","t":"Nature Environment (Mobile VR)","d":"A complete outdoor environment (vegetation, sky, terrain shading) running on mobile VR hardware.","tags":["Environment","Mobile VR"]},
-      {"f":"環境預覽-Mobile-AllInOneVR.mp4","t":"Environment Preview (Mobile VR)","d":"A second full environment pass — lighting, sky and vegetation on the same mobile VR budget.","tags":["Environment","Mobile VR"]},
-      {"f":"簡易造景.mp4","t":"Environment Composition Study","d":"Quick scene-building pass showing how the shader kit assembles into a scene.","tags":["Scene build"]}
-    ]'></div>
-  </div>
-</section>
-
-<section id="water">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">04</span><h2>Water</h2></div>
-    <div class="grid" data-videos='[
-      {"f":"卡通渲染-水3.mp4","t":"Stylized Water III","d":"Latest iteration: depth-based color, refraction, foam and specular response.","tags":["Water","Refraction","Foam"]},
-      {"f":"卡通渲染-水.mp4","t":"Stylized Water I","d":"Earlier iteration of the same system — included to show progression.","tags":["Water","Iteration"]},
-      {"f":"水上水下場景變換-Mobile-AllInOneVR.mp4","t":"Above / Underwater Transition (Mobile VR)","d":"Seamless camera transition across the water plane with underwater atmosphere, on mobile VR.","tags":["Underwater","Mobile VR"]}
-    ]'></div>
-  </div>
-</section>
-
-<section id="pipeline">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">05</span><h2>Render Pipeline &amp; Post-Processing</h2></div>
-    <div class="grid" data-videos='[
-      {"f":"URP-鏡子-3.mp4","t":"Planar Mirror","d":"True planar reflection via a custom render pass.","tags":["Custom pass","Reflection"]},
-      {"f":"畫面後處理-SAI覆蓋圖層Shader實現.mp4","t":"Painterly Overlay Post-Process","d":"Full-screen post effect reproducing SAI-style overlay layer blending as a shader.","tags":["Post-processing","Blend modes"]},
-      {"f":"視覺極速感的鏡頭效果.mp4","t":"High-Speed Camera FX","d":"Screen-space speed effect: radial distortion and streaking driven by camera velocity.","tags":["Screen-space","Camera FX"]},
-      {"f":"基於網格的全景圖平滑插值工具.mp4","t":"Mesh-Based Panorama Interpolation Tool","d":"Custom editor tooling: smooth interpolation between panorama captures over a mesh grid.","tags":["Tooling","Editor"]}
-    ]'></div>
-  </div>
-</section>
-
-<section id="materials">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">06</span><h2>Materials &amp; Light Transport</h2></div>
-    <div class="grid" data-videos='[
-      {"f":"材質SSS(修正效果至360度無死角).mp4","t":"View-Independent SSS","d":"Subsurface scattering corrected to hold up from any viewing angle — no dead zones.","tags":["SSS","Lighting model"]},
-      {"f":"發光內部 SSS Shader.mp4","t":"Emissive-Interior SSS","d":"Materials that glow from within, combining SSS with interior emission.","tags":["SSS","Emission"]},
-      {"f":"卡通渲染材質-透明琉璃2.mp4","t":"Glass &amp; Crystal Refraction","d":"Stylized transparent glaze: refraction, internal color and rim response.","tags":["Refraction","Transparency"]},
-      {"f":"簡易水晶反射折射與擾動-Mobile-AllInOneVR.mp4","t":"Crystal Reflection/Refraction (Mobile VR)","d":"Reflection, refraction and distortion cheap enough for mobile VR.","tags":["Mobile VR","Refraction"]}
-    ]'></div>
-  </div>
-</section>
-
-<section id="npr">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-tag">07</span><h2>Stylized Rendering Range</h2></div>
-    <div class="grid" data-videos='[
-      {"f":"卡通渲染模型場景 - [Readygo]Video 2021-04-04 18-06-54.mp4","t":"Character in Toon Scene","d":"Character and environment sharing one consistent toon lighting language.","tags":["Character","Scene integration"]},
-      {"f":"插畫夢幻系Shader渲染.mp4","t":"Illustration / Dreamlike Scene Shading","d":"Painterly scene rendering aimed at an illustration look.","tags":["NPR","Art direction"]},
-      {"f":"卡通賽璐璐場景模板測試2.mp4","t":"Celluloid Scene Template","d":"Reusable cel-shaded scene template: consistent lighting language across props and environment.","tags":["Cel shading","Scene template"]},
-      {"f":"卡通渲染場景Shader2.mp4","t":"Toon Scene Shader","d":"Full-scene toon shading with unified outline and shadow treatment.","tags":["Toon","Outlines"]},
-      {"f":"卡通賽璐璐渲染-普魯石.mp4","t":"Celluloid Render: Mineral Study","d":"Celluloid-style material study on a complex organic prop.","tags":["Cel shading","Material study"]},
-      {"f":"造型物設計.mp4","t":"Prop &amp; Shape Design","d":"Shape-language design pass for stylized set pieces.","tags":["Design","Props"]},
-      {"f":"簡易NPR渲染-Mobile-AllInOneVR.mp4","t":"NPR on Mobile VR","d":"The stylized toolkit running within a mobile VR frame budget.","tags":["NPR","Mobile VR"]},
-      {"f":"卡通渲染模型 - 來自深淵 - [Readygo]Video 2021-04-15 14-40-07.mp4","t":"Character Toon Rendering: “Made in Abyss” Study","d":"Full character cel shading: face shadow control, outlines and rim treatment. Style study of the anime’s look.","tags":["Character","Cel shading"]}
-    ]'></div>
-  </div>
-</section>
-
 </main>
 
 <footer>
@@ -330,41 +241,11 @@
       card.setAttribute('role', 'button');
       card.innerHTML =
         '<video muted loop playsinline preload="none"' + (v.fit === 'contain' ? ' class="contain"' : '') +
-        ' poster="posters/' + encodeURIComponent(v.f.split('/').pop().replace(/\.mp4$/, '.jpg')) + '" aria-label="' + v.d.replace(/"/g, '&quot;') + '" src="' + v.f.split('/').map(encodeURIComponent).join('/') + '"></video>' +
-        '<div class="body"><h3>' + v.t + '</h3>' +
-        '<div class="tags">' + v.tags.map(t => '<span>' + t + '</span>').join('') + '</div></div>';
+        ' poster="posters/' + encodeURIComponent(v.f.split('/').pop().replace(/\.mp4$/, '.jpg')) + '" aria-label="' + v.d.replace(/"/g, '&quot;') + '" src="previews/' + encodeURIComponent(v.f.split('/').pop()) + '" data-full="' + v.f.split('/').map(encodeURIComponent).join('/') + '"></video>' +
+        '<div class="body"><h3>' + v.t + '</h3></div>';
       grid.appendChild(card);
     });
   });
-
-  // Tabs: the hash keeps each one linkable (#vfx, #tech-art).
-  const tabs = [...document.querySelectorAll('[role=tab]')];
-  function showTab(name) {
-    tabs.forEach(t => {
-      const on = t.dataset.tab === name;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById('panel-' + t.dataset.tab).hidden = !on;
-    });
-  }
-  function selectTab(tab) {
-    history.replaceState(null, '', '#' + tab.dataset.tab);
-    showTab(tab.dataset.tab);
-    const nav = document.querySelector('.tabs');
-    const top = nav.previousElementSibling.offsetHeight;
-    if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' });
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => selectTab(t));
-    t.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const next = tabs[(i + 1) % tabs.length];
-      next.focus(); selectTab(next);
-    });
-  });
-  const fromHash = () => showTab(location.hash === '#tech-art' ? 'tech-art' : 'vfx');
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
 
   const lightbox = document.querySelector('.lightbox');
 
@@ -379,14 +260,14 @@
   const cardVideos = [...document.querySelectorAll('.card video')];
   cardVideos.forEach(v => io.observe(v));
 
-  // Lightbox: click a card for the full, uncropped frame. Arrows stay within the current tab.
+  // Lightbox: click a card for the full, uncropped frame. Cards play light previews; this loads the original. Arrows stay within the section.
   const big = lightbox.querySelector('video');
   let current = null;
   function show(card) {
     const v = card.querySelector('video');
     current = card;
     big.poster = v.poster;
-    big.src = v.src;
+    big.src = v.dataset.full;
     document.getElementById('lb-title').textContent = card.querySelector('h3').textContent;
     big.play().catch(()=>{});
   }
@@ -397,7 +278,7 @@
     show(card);
   }
   function step(n) {
-    const cards = [...current.closest('main').querySelectorAll('.card')];
+    const cards = [...current.closest('section').querySelectorAll('.card')];
     show(cards[(cards.indexOf(current) + n + cards.length) % cards.length]);
   }
   document.querySelectorAll('.card').forEach(card => {
