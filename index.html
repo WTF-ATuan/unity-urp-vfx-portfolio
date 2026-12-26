@@ -147,8 +147,8 @@
   @media (max-width:640px){
     header{padding:40px 0 32px}
     .grid{grid-template-columns:1fr 1fr;gap:10px}
-    .tabs .wrap{gap:20px}
-    .tabs button{font-size:14.5px}
+    .tabs .wrap{gap:20px;overflow-x:auto;scrollbar-width:none}
+    .tabs button{font-size:14.5px;flex:none;white-space:nowrap}
     main{padding-top:28px}
   }
 </style>
@@ -171,6 +171,7 @@
   <div class="wrap" role="tablist" aria-label="Portfolio">
     <button role="tab" id="tab-game" data-tab="game" aria-controls="panel-game" aria-selected="true">Game VFX &amp; Tech Art</button>
     <button role="tab" id="tab-visual" data-tab="visual" aria-controls="panel-visual" aria-selected="false" tabindex="-1">Real-Time &amp; Television</button>
+    <button role="tab" id="tab-rigging" data-tab="rigging" aria-controls="panel-rigging" aria-selected="false" tabindex="-1">Rigging &amp; Animation</button>
   </div>
 </nav>
 
@@ -327,6 +328,52 @@
   </div>
 </main>
 
+<main id="panel-rigging" role="tabpanel" aria-labelledby="tab-rigging" hidden>
+  <div class="wrap">
+    <section id="character-animation">
+      <h2>Character Rigging &amp; Animation</h2>
+      <div class="grid" data-videos='[
+        {"t": "Commercials &amp; Brand Films", "set": [
+          {"f": "clips/game-for-peace-cm.mp4", "t": "Game for Peace Commercial", "d": "A helmeted chick rides an airdrop crate down under a parachute.", "tags": ["Character rig", "Facial rig", "Cloth"]},
+          {"f": "clips/tsum-tsum-cm.mp4", "t": "Disney Tsum Tsum Commercial", "d": "Plush characters dance on a castle stage and stack into a tower.", "tags": ["Modeling", "Character rig", "Facial rig", "Cloth"]},
+          {"f": "clips/line-bank-new-year.mp4", "t": "LINE Bank New Year Animation", "d": "A rabbit character runs through a city into a New Year greeting.", "tags": ["Modeling", "Character rig", "Creature rig", "Prop rig"]},
+          {"f": "clips/happy-generation.mp4", "t": "The Multiverse of Happy Generation", "d": "Costumed characters fly on a book through space, a cake world and a pool.", "tags": ["Modeling", "Character rig", "Creature rig", "Simulation"]},
+          {"f": "clips/kuei-health-game.mp4", "t": "KUEI Health Game Commercial", "d": "A boy jumps past food stalls in a side-scrolling game world.", "tags": ["Modeling", "Character rig", "Creature rig", "Prop rig"]}
+        ]},
+        {"t": "Character &amp; Facial Rigs", "set": [
+          {"f": "clips/alpha-key-chase.mp4", "t": "Alpha: Key Chase", "d": "A chibi hero flies through space after a golden key.", "tags": ["Modeling", "Character rig", "Facial rig", "Animation"]},
+          {"f": "clips/mr-377.mp4", "t": "Mr.377", "d": "A tiger mascot poses and gestures at the camera.", "tags": ["Character rig", "Facial rig", "Stickers"]},
+          {"f": "clips/captain-22.mp4", "t": "Captain 22", "d": "A rabbit-eared astronaut swaps faces inside the helmet.", "tags": ["Modeling", "Character rig", "Facial rig", "Hair simulation"]},
+          {"f": "clips/alpha-keyhole.mp4", "t": "Alpha: Keyhole", "d": "The hero grabs the key and winks through a keyhole.", "tags": ["Modeling", "Character rig", "Facial rig", "Animation"]}
+        ]}
+      ]'></div>
+    </section>
+
+    <section id="rigging-tools">
+      <h2>Technical Rigging <small>Rigs &amp; Pipeline Tools</small></h2>
+      <div class="grid" data-videos='[
+        {"t": "Muscle &amp; Facial Capture", "set": [
+          {"f": "clips/muscle-joints.mp4", "t": "Joint-Based Muscle: Joint View", "d": "The joints driving the muscle rig, shown over the moving body.", "tags": ["mGear", "RBF", "Muscle"]},
+          {"f": "clips/muscle-deformation.mp4", "t": "Joint-Based Muscle: Deformation", "d": "Body deformation through a range of motion, front and back.", "tags": ["mGear", "RBF", "Muscle"]},
+          {"f": "clips/facial-tracking.mp4", "t": "ARKit Facial Tracking", "d": "Tracked face performance driving a stylized character.", "tags": ["ARKit", "Facial capture"]}
+        ]},
+        {"t": "Constraint &amp; Batch Tools", "set": [
+          {"f": "clips/connect-tool.mp4", "t": "Connect Tool", "d": "Connects chosen attributes across many objects at once.", "tags": ["Tool", "Maya"]},
+          {"f": "clips/matrix-constraint-tool.mp4", "t": "Matrix Constraint Tool", "d": "Builds matrix constraints with fewer connections and a cleaner node graph.", "tags": ["Tool", "Maya"]},
+          {"f": "clips/repeat-command-tool.mp4", "t": "Repeat Command", "d": "Repeats a MEL command over a selection to cut manual steps.", "tags": ["Tool", "Maya", "MEL"]}
+        ]},
+        {"t": "Spring Dynamics Tool", "set": [
+          {"f": "clips/spring-tool-colliders.mp4", "t": "Spring Tool: Colliders", "d": "Spring chains react to sphere, box, capsule and plane colliders.", "tags": ["Tool", "Dynamics", "Collision"]},
+          {"f": "clips/spring-tool-wind.mp4", "t": "Spring Tool: Wind", "d": "Wind and turbulence drive the chains, with keyframed switching.", "tags": ["Tool", "Dynamics", "Wind"]},
+          {"f": "clips/spring-tool-setup.mp4", "t": "Spring Tool: Setup", "d": "Chain setup and node loading. Uses the boneDynamicsNode plug-in by akasaki1211.", "tags": ["Tool", "Dynamics", "mGear"]},
+          {"f": "clips/spring-tool-editor.mp4", "t": "Spring Tool: Component Editor", "d": "Edits spring values per joint in one table.", "tags": ["Tool", "Dynamics"]},
+          {"f": "clips/spring-tool-animate.mp4", "t": "Spring Tool: Animated Parameters", "d": "Keyframes spring parameters over time.", "tags": ["Tool", "Dynamics"]}
+        ]}
+      ]'></div>
+    </section>
+  </div>
+</main>
+
 <footer>
   <div class="wrap">
     <h2>Need extra VFX or graphics capacity?</h2>
@@ -374,7 +421,7 @@
     });
   });
 
-  // Tabs: the hash keeps each one linkable (#game, #visual).
+  // Tabs: the hash keeps each one linkable (#game, #visual, #rigging).
   const tabs = [...document.querySelectorAll('[role=tab]')];
   function showTab(name) {
     tabs.forEach(t => {
@@ -387,6 +434,7 @@
   function selectTab(tab) {
     history.replaceState(null, '', '#' + tab.dataset.tab);
     showTab(tab.dataset.tab);
+    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const nav = document.querySelector('.tabs');
     const top = nav.previousElementSibling.offsetHeight;
     if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' });
@@ -395,11 +443,11 @@
     t.addEventListener('click', () => selectTab(t));
     t.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const next = tabs[(i + 1) % tabs.length];
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
       next.focus(); selectTab(next);
     });
   });
-  const fromHash = () => showTab(location.hash === '#visual' ? 'visual' : 'game');
+  const fromHash = () => showTab((tabs.find(t => '#' + t.dataset.tab === location.hash) || tabs[0]).dataset.tab);
   window.addEventListener('hashchange', fromHash);
   fromHash();
 
